@@ -13,7 +13,7 @@ Plain C on the STM32Cube HAL, built and flashed with PlatformIO.
    ```
 4. In VS Code, **File → Open Folder** and open the cloned folder. The first time, PlatformIO
    downloads the toolchain automatically, which takes a few minutes. Versions are locked in
-   `platformio.ini`, so everyone gets the same build.
+   `platformio.ini`.
 
 ## Build and flash
 
