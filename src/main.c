@@ -1,14 +1,15 @@
-// Flextend C3 firmware - SC3.3 force sensor bring-up
-// Step 1: printf over the ST-LINK USB serial port (done).
-// Step 2: single ADC reads of the FSR divider on PA0 (done).
-// Step 3: TIM6 triggers the ADC at 1 kHz, DMA drops the samples into a buffer (done).
-// Step 4: all of that moved into lib/force_sensor, with raw counts turned into newtons.
+// Flextend C3 firmware - SC3.5 actuator bring-up
+// SC3.3: FSR on PA0 sampled at 1 kHz into newtons (lib/force_sensor, done).
+// SC3.5: P8 actuator through the L298N (lib/actuator), driven open-loop from the
+// keyboard in the serial monitor:
+//   e = extend, r = retract, space = stop, + / - = speed, c = clear fault
 // Still blinks LD2 (PA5) so we know the board hasn't frozen.
 // Running on the default 16 MHz clock for now; we'll crank it to 170 MHz later
 
 #include <stdio.h>
 #include "stm32g4xx_hal.h"
 #include "force_sensor.h"
+#include "actuator.h"
 
 #define LED_PORT GPIOA
 #define LED_PIN  GPIO_PIN_5
@@ -64,6 +65,44 @@ int _write(int file, char *ptr, int len)
     return len;
 }
 
+// One key from the serial monitor. Speed starts low (30%) until the real
+// stroke ends are measured, and +/- only take effect on the next e or r.
+static void handle_key(uint8_t key, int16_t *speed)
+{
+    switch (key) {
+    case 'e':
+        actuator_set_duty(*speed);
+        break;
+    case 'r':
+        actuator_set_duty(-*speed);
+        break;
+    case ' ':
+    case 's':
+        actuator_set_duty(0);
+        break;
+    case '+':
+        *speed = *speed + 100 > ACTUATOR_DUTY_MAX ? ACTUATOR_DUTY_MAX : *speed + 100;
+        printf("speed %d%%\r\n", *speed / 10);
+        break;
+    case '-':
+        *speed = *speed - 100 < 100 ? 100 : *speed - 100;
+        printf("speed %d%%\r\n", *speed / 10);
+        break;
+    case 'c':
+        printf(actuator_clear_fault() ? "fault cleared\r\n" : "still cooling down\r\n");
+        break;
+    }
+}
+
+static const char *actuator_status(void)
+{
+    switch (actuator_get_fault()) {
+    case ACTUATOR_FAULT_STALL:   return "  STALL (c to clear)";
+    case ACTUATOR_FAULT_OVERUSE: return "  OVERUSE, resting";
+    default:                     return actuator_at_limit() ? "  LIMIT" : "";
+    }
+}
+
 int main(void)
 {
     // Basic HAL setup, also starts the 1 ms tick that HAL_GetTick counts.
@@ -71,31 +110,38 @@ int main(void)
     led_init();
     uart_init();
     force_init(&force_cal_placeholder);
+    actuator_init(&actuator_cal_placeholder);
 
+    printf("\r\nP8 bench: e = extend, r = retract, space = stop, +/- = speed, c = clear fault\r\n");
+
+    int16_t speed = 300;
     uint32_t last_print = HAL_GetTick();
-    uint32_t last_rate = last_print;
-    uint32_t last_count = 0;
+    uint32_t last_blink = last_print;
 
     while (1) {
         uint32_t now = HAL_GetTick();
 
-        // Reading every 100 ms so pressing the FSR still feels live.
-        // Printed in mN as a whole number, since printf here has no float support.
-        if (now - last_print >= 100) {
-            last_print += 100;
-            uint16_t raw = force_read_raw();
-            uint32_t mv = raw * 3300UL / 4095;
-            uint32_t mn = (uint32_t)(force_read_newtons() * 1000.0f + 0.5f);
-            printf("raw %4u  %4lu mV  %5lu mN%s\r\n", raw, mv, mn,
-                   force_is_saturated() ? "  SAT" : "");
+        // Safety checks run every pass, not just when printing.
+        actuator_update();
+
+        // Timeout 0: only grabs a key if one has already arrived, never waits.
+        uint8_t key;
+        if (HAL_UART_Receive(&hlpuart1, &key, 1, 0) == HAL_OK) {
+            handle_key(key, &speed);
         }
 
-        // Once a second: how many samples actually came in. Should say 1000.
-        if (now - last_rate >= 1000) {
-            last_rate += 1000;
-            uint32_t count = force_sample_count();
-            printf("rate %4lu Hz  total %lu\r\n", count - last_count, count);
-            last_count = count;
+        // Every 100 ms: actuator position and drive, plus the FSR.
+        // Whole numbers only (um and mN), since printf here has no float support.
+        if (now - last_print >= 100) {
+            last_print += 100;
+            int32_t um = (int32_t)(actuator_read_mm() * 1000.0f);
+            uint32_t mn = (uint32_t)(force_read_newtons() * 1000.0f + 0.5f);
+            printf("pos %4u raw %6ld um  duty %+5d  force %5lu mN%s\r\n",
+                   actuator_read_raw(), um, actuator_get_duty(), mn, actuator_status());
+        }
+
+        if (now - last_blink >= 1000) {
+            last_blink += 1000;
             HAL_GPIO_TogglePin(LED_PORT, LED_PIN);
         }
     }
