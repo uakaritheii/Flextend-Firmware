@@ -3,6 +3,8 @@
 // SC3.5: P8 actuator through the L298N (lib/actuator), driven open-loop from the
 // keyboard in the serial monitor:
 //   e = extend, r = retract, space = stop, + / - = speed, c = clear fault
+// Load cell bring-up: 10 kg cell through an HX711 on PA8/PA9 (lib/load_cell).
+//   t = tare (nothing on the cell)
 // Still blinks LD2 (PA5) so we know the board hasn't frozen.
 // Running on the default 16 MHz clock for now; we'll crank it to 170 MHz later
 
@@ -10,6 +12,7 @@
 #include "stm32g4xx_hal.h"
 #include "force_sensor.h"
 #include "actuator.h"
+#include "load_cell.h"
 
 #define LED_PORT GPIOA
 #define LED_PIN  GPIO_PIN_5
@@ -91,6 +94,10 @@ static void handle_key(uint8_t key, int16_t *speed)
     case 'c':
         printf(actuator_clear_fault() ? "fault cleared\r\n" : "still cooling down\r\n");
         break;
+    case 't':
+        load_cell_tare();
+        printf("taring, keep the cell empty\r\n");
+        break;
     }
 }
 
@@ -103,6 +110,14 @@ static const char *actuator_status(void)
     }
 }
 
+static const char *load_cell_status(void)
+{
+    if (!load_cell_alive())       return " NO HX711 (check VCC/GND/DT/SCK)";
+    if (load_cell_is_saturated()) return " SAT (overload or A+/A- loose)";
+    if (load_cell_taring())       return " TARE";
+    return "";
+}
+
 int main(void)
 {
     // Basic HAL setup, also starts the 1 ms tick that HAL_GetTick counts.
@@ -111,18 +126,22 @@ int main(void)
     uart_init();
     force_init(&force_cal_placeholder);
     actuator_init(&actuator_cal_placeholder);
+    load_cell_init(&load_cell_cal_placeholder);
 
-    printf("\r\nP8 bench: e = extend, r = retract, space = stop, +/- = speed, c = clear fault\r\n");
+    printf("\r\nP8 bench: e = extend, r = retract, space = stop, +/- = speed, c = clear fault, t = tare\r\n");
 
     int16_t speed = 300;
     uint32_t last_print = HAL_GetTick();
     uint32_t last_blink = last_print;
+    uint32_t lc_last_count = 0;
+    uint32_t lc_rate = 0;
 
     while (1) {
         uint32_t now = HAL_GetTick();
 
         // Safety checks run every pass, not just when printing.
         actuator_update();
+        load_cell_update();
 
         // Timeout 0: only grabs a key if one has already arrived, never waits.
         uint8_t key;
@@ -136,12 +155,20 @@ int main(void)
             last_print += 100;
             int32_t um = (int32_t)(actuator_read_mm() * 1000.0f);
             uint32_t mn = (uint32_t)(force_read_newtons() * 1000.0f + 0.5f);
-            printf("pos %4u raw %6ld um  duty %+5d  force %5lu mN%s\r\n",
-                   actuator_read_raw(), um, actuator_get_duty(), mn, actuator_status());
+            int32_t g = (int32_t)(load_cell_read_newtons() * 1000.0f / 9.80665f);
+            printf("pos %4u raw %6ld um  duty %+5d  fsr %4u raw %5lu mN%s  "
+                   "lc %+8ld raw %+8ld net %+6ld g %2lu/s%s%s\r\n",
+                   actuator_read_raw(), um, actuator_get_duty(), force_read_raw(), mn,
+                   force_is_saturated() ? " SAT" : "",
+                   load_cell_read_raw(), load_cell_read_net(), g, lc_rate,
+                   load_cell_status(), actuator_status());
         }
 
+        // Once a second: how many load cell readings came in, should be 10 or 80.
         if (now - last_blink >= 1000) {
             last_blink += 1000;
+            lc_rate = load_cell_sample_count() - lc_last_count;
+            lc_last_count += lc_rate;
             HAL_GPIO_TogglePin(LED_PORT, LED_PIN);
         }
     }

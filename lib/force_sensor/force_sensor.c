@@ -9,7 +9,7 @@
 // raw = average over a steady 10-40 s hold. Only good for this puck. The real
 // numbers depend on the fingertip mount and come from C2 (SC2.8).
 static const force_cal_point_t placeholder_points[] = {
-    {    0, 0.000f },  //   0 g
+    {   20, 0.000f },  //   0 g, unloaded reads 3-15 (ADC offset + noise), so anything under 20 is 0 N
     {  260, 0.216f },  //  22 g
     {  355, 0.392f },  //  40 g
     {  709, 0.687f },  //  70 g
