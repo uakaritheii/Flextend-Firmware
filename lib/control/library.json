@@ -1,0 +1,9 @@
+{
+  "name": "control",
+  "version": "0.2.0",
+  "description": "Flextend control layers (Helen). low_level/ = actuator interface, PID, control loop, bench.",
+  "build": {
+    "includeDir": "low_level",
+    "flags": ["-Wall", "-Wextra"]
+  }
+}
