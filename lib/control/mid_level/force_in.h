@@ -34,6 +34,11 @@ force_in_fault_t force_in_check(float f_n, bool saturated, const force_in_params
 // Returns 0 (no motion) for a non-finite f_n or deadband_n, or deadband_n < 0.
 float force_in_shape(float f_n, bool touched, float deadband_n);
 
+// Idle check before a force mode starts (2026-11-25): true only if f_n is finite and |f_n| < max_n.
+// False for a bad max_n (not finite or <= 0). Catches tare drift (and a hand left on the disc)
+// before the dead-band is used up: re-tare, then start.
+bool force_in_idle_ok(float f_n, float max_n);
+
 // FSR touch: raw count strictly above the threshold.
 bool force_in_touched(uint16_t fsr_raw, uint16_t threshold_raw);
 

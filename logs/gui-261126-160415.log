@@ -1,0 +1,496 @@
+16:04:16.863 > P x  12208 um  target  12208 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 4/0/0/0/0  irq 0/0 of 16000 cyc  (not running)
+16:04:18.840 > P x  12208 um  target  12208 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 4/0/0/0/0  irq 0/0 of 16000 cyc  (not running)
+16:04:20.841 > P x  12208 um  target  12208 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 4/0/0/0/0  irq 0/0 of 16000 cyc  (not running)
+16:04:21.324 > 
+16:04:21.324 > >>> Control bench: g position, a admittance, 1/2/3 = 8/12/16 mm, h hold, z re-tare, s stop. init OK
+16:04:21.387 > >>> profile (position mode): e/r jog rod out/in 1999 mdeg, n set min, m set max, p print, c clear, b begin session, t triggered session, f calibration press. OK
+16:04:21.388 > >>> DEMO BUILD: duty protection OFF (no duty window, C3 limit 120 s). Presentation only; feel the motor between runs. Normal use: flash control_bench
+16:04:23.475 > P x  12108 um  target  12108 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 0/0 of 16000 cyc  (not running)
+16:04:24.605 < g
+16:04:24.744 > >>> position mode started
+16:04:24.746 > ### [3s] POSITION mode running
+16:04:25.300 > P x  12158 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 875/897 of 16000 cyc
+16:04:25.516 > P x  12158 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 848/897 of 16000 cyc
+16:04:25.725 > P x  12145 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 859/897 of 16000 cyc
+16:04:25.969 > P x  12145 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 848/897 of 16000 cyc
+16:04:26.198 > P x  12145 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 839/897 of 16000 cyc
+16:04:26.311 > P x  12145 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 850/897 of 16000 cyc
+16:04:26.529 > P x  12145 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 858/897 of 16000 cyc
+16:04:26.754 > P x  12145 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 839/897 of 16000 cyc
+16:04:26.973 > P x  12145 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 839/898 of 16000 cyc
+16:04:27.284 > P x  12158 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 848/898 of 16000 cyc
+16:04:27.285 > P x  12145 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 860/898 of 16000 cyc
+16:04:27.522 > P x  12145 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 866/898 of 16000 cyc
+16:04:27.822 < e
+16:04:27.824 > P x  12145 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 858/898 of 16000 cyc
+16:04:27.951 > >>> jog rod OUT to 38866 mdeg (12770 um)
+16:04:27.954 > P x  12145 um  target  12181 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 867/898 of 16000 cyc
+16:04:28.206 > P x  12145 um  target  12524 um  u  +565  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 1069/1108 of 16000 cyc
+16:04:28.368 > P x  12395 um  target  12770 um  u  +565  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 1101/1110 of 16000 cyc
+16:04:28.541 > P x  12508 um  target  12770 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 871/1110 of 16000 cyc
+16:04:28.731 > P x  12508 um  target  12770 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 861/1110 of 16000 cyc
+16:04:28.982 > P x  12495 um  target  12770 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 852/1110 of 16000 cyc
+16:04:29.152 > P x  12508 um  target  12770 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 852/1110 of 16000 cyc
+16:04:29.282 > P x  12508 um  target  12770 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 852/1110 of 16000 cyc
+16:04:29.408 < e
+16:04:29.530 > >>> jog rod OUT to 40866 mdeg (13395 um)
+16:04:29.531 > P x  12520 um  target  12830 um  u  +562  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 994/1110 of 16000 cyc
+16:04:29.720 > P x  12757 um  target  13173 um  u  +567  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 1041/1110 of 16000 cyc
+16:04:30.086 > P x  13057 um  target  13395 um  u  +564  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 1061/1110 of 16000 cyc
+16:04:30.147 > P x  13120 um  target  13395 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 870/1110 of 16000 cyc
+16:04:30.417 > P x  13120 um  target  13395 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 879/1110 of 16000 cyc
+16:04:30.489 > P x  13132 um  target  13395 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 881/1110 of 16000 cyc
+16:04:30.750 > P x  13132 um  target  13395 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 890/1110 of 16000 cyc
+16:04:30.959 > P x  13132 um  target  13395 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 900/1110 of 16000 cyc
+16:04:31.188 > P x  13132 um  target  13395 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 853/1110 of 16000 cyc
+16:04:31.418 > P x  13132 um  target  13395 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 882/1110 of 16000 cyc
+16:04:31.482 > P x  13132 um  target  13395 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 854/1110 of 16000 cyc
+16:04:31.715 > P x  13120 um  target  13395 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 852/1110 of 16000 cyc
+16:04:31.934 > P x  13145 um  target  13395 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 863/1110 of 16000 cyc
+16:04:32.274 > P x  13132 um  target  13395 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 852/1110 of 16000 cyc
+16:04:32.379 > P x  13132 um  target  13395 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 890/1110 of 16000 cyc
+16:04:32.498 > P x  13132 um  target  13395 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 880/1110 of 16000 cyc
+16:04:32.800 > P x  13132 um  target  13395 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 880/1110 of 16000 cyc
+16:04:32.916 > P x  13132 um  target  13395 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 852/1110 of 16000 cyc
+16:04:33.139 > P x  13132 um  target  13395 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 852/1110 of 16000 cyc
+16:04:33.353 < r
+16:04:33.408 > P x  13132 um  target  13395 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 879/1110 of 16000 cyc
+16:04:33.408 > >>> jog rod IN to 38866 mdeg (12770 um)
+16:04:33.472 > P x  13132 um  target  13243 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 879/1110 of 16000 cyc
+16:04:33.752 > P x  13145 um  target  12900 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 861/1110 of 16000 cyc
+16:04:33.964 > P x  12770 um  target  12770 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 880/1125 of 16000 cyc
+16:04:34.155 > P x  12745 um  target  12770 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 863/1125 of 16000 cyc
+16:04:34.469 < r
+16:04:34.469 > P x  12757 um  target  12770 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 890/1125 of 16000 cyc
+16:04:34.520 > P x  12745 um  target  12770 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 861/1125 of 16000 cyc
+16:04:34.585 > >>> jog rod IN to 36866 mdeg (12145 um)
+16:04:34.711 > P x  12745 um  target  12474 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 899/1125 of 16000 cyc
+16:04:34.957 > P x  12133 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 880/1127 of 16000 cyc
+16:04:35.183 > P x  12083 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 852/1127 of 16000 cyc
+16:04:35.363 > P x  12083 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 888/1127 of 16000 cyc
+16:04:35.488 > P x  12083 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 879/1127 of 16000 cyc
+16:04:35.719 > P x  12083 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 871/1127 of 16000 cyc
+16:04:36.064 > P x  12083 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 852/1127 of 16000 cyc
+16:04:36.178 > P x  12083 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 888/1127 of 16000 cyc
+16:04:36.358 > P x  12083 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 881/1127 of 16000 cyc
+16:04:36.581 > P x  12083 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 888/1127 of 16000 cyc
+16:04:36.752 > P x  12095 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 853/1127 of 16000 cyc
+16:04:36.919 > P x  12083 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 852/1127 of 16000 cyc
+16:04:37.121 > P x  12083 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 853/1127 of 16000 cyc
+16:04:37.345 < n
+16:04:37.347 > P x  12083 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 861/1127 of 16000 cyc
+16:04:37.470 > >>> set min 36706 mdeg: OK
+16:04:37.473 > ### [16s] LIMIT SET: min = 36706 mdeg
+16:04:37.628 > P x  12083 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 880/1127 of 16000 cyc
+16:04:37.691 > P x  12083 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 880/1127 of 16000 cyc
+16:04:37.947 > P x  12070 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 852/1127 of 16000 cyc
+16:04:38.195 > P x  12070 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 852/1127 of 16000 cyc
+16:04:38.359 > P x  12083 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 880/1127 of 16000 cyc
+16:04:38.742 > P x  12083 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 863/1127 of 16000 cyc
+16:04:38.743 > P x  12083 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 880/1127 of 16000 cyc
+16:04:38.931 > P x  12083 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 872/1127 of 16000 cyc
+16:04:39.276 > P x  12083 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 881/1127 of 16000 cyc
+16:04:39.398 > P x  12083 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 852/1127 of 16000 cyc
+16:04:39.461 > P x  12083 um  target  12145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 881/1127 of 16000 cyc
+16:04:39.519 < e
+16:04:39.571 > >>> jog rod OUT to 38866 mdeg (12770 um)
+16:04:39.812 > P x  12083 um  target  12353 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 860/1127 of 16000 cyc
+16:04:39.920 > P x  12108 um  target  12695 um  u  +574  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 1042/1127 of 16000 cyc
+16:04:40.126 > P x  12670 um  target  12770 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 898/1127 of 16000 cyc
+16:04:40.451 > P x  12508 um  target  12770 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 879/1127 of 16000 cyc
+16:04:40.617 > P x  12508 um  target  12770 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 852/1127 of 16000 cyc
+16:04:40.727 > P x  12508 um  target  12770 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 862/1127 of 16000 cyc
+16:04:40.790 < e
+16:04:40.951 > >>> jog rod OUT to 40866 mdeg (13395 um)
+16:04:40.956 > P x  12508 um  target  12854 um  u  +564  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 1098/1127 of 16000 cyc
+16:04:41.164 > P x  13120 um  target  13197 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 958/1127 of 16000 cyc
+16:04:41.361 > P x  13120 um  target  13395 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 870/1127 of 16000 cyc
+16:04:41.478 > P x  13132 um  target  13395 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 890/1127 of 16000 cyc
+16:04:41.703 > P x  13120 um  target  13395 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 861/1127 of 16000 cyc
+16:04:41.775 < e
+16:04:41.816 > >>> jog rod OUT to 42866 mdeg (14020 um)
+16:04:42.047 > P x  13457 um  target  13505 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 940/1127 of 16000 cyc
+16:04:42.174 > P x  13157 um  target  13848 um  u  +578  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 1003/1127 of 16000 cyc
+16:04:42.365 > P x  13594 um  target  14020 um  u  +567  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 1044/1127 of 16000 cyc
+16:04:42.578 > P x  13744 um  target  14020 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 899/1127 of 16000 cyc
+16:04:42.748 > P x  13744 um  target  14020 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 891/1127 of 16000 cyc
+16:04:42.835 < e
+16:04:42.935 > >>> jog rod OUT to 44866 mdeg (14645 um)
+16:04:42.938 > P x  13744 um  target  14027 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 874/1127 of 16000 cyc
+16:04:43.134 > P x  13794 um  target  14370 um  u  +573  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 1041/1127 of 16000 cyc
+16:04:43.363 > P x  14169 um  target  14645 um  u  +569  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 1053/1127 of 16000 cyc
+16:04:43.693 > P x  14394 um  target  14645 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 890/1127 of 16000 cyc
+16:04:43.693 > P x  14394 um  target  14645 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 881/1127 of 16000 cyc
+16:04:43.915 < e
+16:04:43.950 > P x  14394 um  target  14645 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 899/1127 of 16000 cyc
+16:04:44.014 > >>> jog rod OUT to 46866 mdeg (15270 um)
+16:04:44.221 > P x  14431 um  target  14856 um  u  +567  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 1051/1127 of 16000 cyc
+16:04:44.382 > P x  14919 um  target  15199 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 906/1127 of 16000 cyc
+16:04:44.573 > P x  15018 um  target  15270 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 853/1127 of 16000 cyc
+16:04:44.767 > P x  15018 um  target  15270 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 879/1127 of 16000 cyc
+16:04:44.933 > P x  15018 um  target  15270 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 853/1127 of 16000 cyc
+16:04:45.097 < e
+16:04:45.144 > P x  15018 um  target  15270 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 872/1127 of 16000 cyc
+16:04:45.145 > >>> jog rod OUT to 48866 mdeg (15895 um)
+16:04:45.410 > P x  15418 um  target  15514 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 960/1127 of 16000 cyc
+16:04:45.474 > P x  15306 um  target  15856 um  u  +572  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 1005/1127 of 16000 cyc
+16:04:45.812 > P x  15656 um  target  15895 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 871/1127 of 16000 cyc
+16:04:46.005 > P x  15656 um  target  15895 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 862/1127 of 16000 cyc
+16:04:46.110 < e
+16:04:46.171 > P x  15656 um  target  15895 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 852/1127 of 16000 cyc
+16:04:46.172 > >>> jog rod OUT to 50866 mdeg (16520 um)
+16:04:46.408 > P x  15656 um  target  16115 um  u  +569  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 1027/1127 of 16000 cyc
+16:04:46.490 > P x  15968 um  target  16457 um  u  +570  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 1043/1127 of 16000 cyc
+16:04:46.692 > P x  16280 um  target  16520 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 899/1127 of 16000 cyc
+16:04:46.960 > P x  16268 um  target  16520 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 902/1127 of 16000 cyc
+16:04:47.150 > P x  16280 um  target  16520 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 880/1127 of 16000 cyc
+16:04:47.399 < e
+16:04:47.400 > P x  16268 um  target  16520 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 863/1127 of 16000 cyc
+16:04:47.523 > >>> jog rod OUT to 52866 mdeg (17145 um)
+16:04:47.523 > P x  16293 um  target  16585 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 940/1127 of 16000 cyc
+16:04:47.713 > P x  17517 um  target  16928 um  u  -543  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 1074/1127 of 16000 cyc
+16:04:47.980 > P x  16880 um  target  17145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 899/1127 of 16000 cyc
+16:04:48.165 > P x  16867 um  target  17145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 899/1127 of 16000 cyc
+16:04:48.388 > P x  16880 um  target  17145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 853/1127 of 16000 cyc
+16:04:48.535 > P x  16892 um  target  17145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 881/1127 of 16000 cyc
+16:04:48.671 < e
+16:04:48.782 > P x  16880 um  target  17145 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 852/1127 of 16000 cyc
+16:04:48.783 > >>> jog rod OUT to 54866 mdeg (17740 um)
+16:04:49.110 > P x  16917 um  target  17428 um  u  +571  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 1075/1127 of 16000 cyc
+16:04:49.162 > P x  17280 um  target  17740 um  u  +569  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 1053/1127 of 16000 cyc
+16:04:49.298 > P x  17467 um  target  17740 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 881/1127 of 16000 cyc
+16:04:49.638 > P x  17479 um  target  17740 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 890/1127 of 16000 cyc
+16:04:49.760 > P x  17467 um  target  17740 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 861/1127 of 16000 cyc
+16:04:49.953 > P x  17454 um  target  17740 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 899/1127 of 16000 cyc
+16:04:49.958 < e
+16:04:50.189 > >>> jog rod OUT to 56866 mdeg (18296 um)
+16:04:50.190 > P x  17567 um  target  17874 um  u  +562  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 1016/1127 of 16000 cyc
+16:04:50.377 > P x  18254 um  target  18216 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 949/1127 of 16000 cyc
+16:04:50.562 > P x  18017 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 888/1127 of 16000 cyc
+16:04:50.756 > P x  18017 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 879/1127 of 16000 cyc
+16:04:50.937 > P x  18017 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 889/1127 of 16000 cyc
+16:04:51.290 > P x  18029 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 870/1127 of 16000 cyc
+16:04:51.291 > P x  18029 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 861/1127 of 16000 cyc
+16:04:51.511 > P x  18029 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 852/1127 of 16000 cyc
+16:04:51.842 > P x  18029 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 852/1127 of 16000 cyc
+16:04:51.971 > P x  18029 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 861/1127 of 16000 cyc
+16:04:52.069 < m
+16:04:52.163 > P x  18042 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 863/1127 of 16000 cyc
+16:04:52.165 > >>> set max 55861 mdeg: OK
+16:04:52.166 > ### [30s] LIMIT SET: max = 55861 mdeg (profile READY: b to begin)
+16:04:52.388 > P x  18029 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 861/1127 of 16000 cyc
+16:04:52.508 > P x  18029 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 863/1127 of 16000 cyc
+16:04:52.761 > P x  18017 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 861/1127 of 16000 cyc
+16:04:52.950 > P x  18029 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 862/1127 of 16000 cyc
+16:04:53.206 > P x  18017 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 852/1127 of 16000 cyc
+16:04:53.288 > P x  18017 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 870/1127 of 16000 cyc
+16:04:53.532 > P x  18029 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 881/1127 of 16000 cyc
+16:04:53.746 > P x  18029 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 853/1127 of 16000 cyc
+16:04:53.982 > P x  18029 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 893/1127 of 16000 cyc
+16:04:54.091 > P x  18017 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 870/1127 of 16000 cyc
+16:04:54.278 > P x  18017 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 870/1127 of 16000 cyc
+16:04:54.528 > P x  18029 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 863/1127 of 16000 cyc
+16:04:54.551 < p
+16:04:54.643 > >>> profile: min 36706  max 55861 mdeg  (hard 15511..73000, span >= 10000)  READY
+16:04:54.648 > >>> full press: 2500 mN (default F_FULL_N; f to measure)
+16:04:54.771 > P x  18017 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 862/1127 of 16000 cyc
+16:04:55.086 > P x  18017 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 870/1127 of 16000 cyc
+16:04:55.087 > P x  18017 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 870/1127 of 16000 cyc
+16:04:55.297 > P x  18029 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 880/1127 of 16000 cyc
+16:04:55.621 > P x  18017 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 861/1127 of 16000 cyc
+16:04:55.727 > P x  18029 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 871/1127 of 16000 cyc
+16:04:55.994 > P x  18017 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 888/1127 of 16000 cyc
+16:04:56.136 > P x  18029 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 881/1127 of 16000 cyc
+16:04:56.309 > P x  18017 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 888/1127 of 16000 cyc
+16:04:56.503 > P x  18029 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 852/1127 of 16000 cyc
+16:04:56.754 > P x  18029 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 862/1127 of 16000 cyc
+16:04:56.947 > P x  18029 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 890/1127 of 16000 cyc
+16:04:57.098 > P x  18029 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 881/1127 of 16000 cyc
+16:04:57.328 > P x  18017 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 870/1127 of 16000 cyc
+16:04:57.514 > P x  18029 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 853/1127 of 16000 cyc
+16:04:57.793 < b
+16:04:57.794 > P x  18042 um  target  18296 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 892/1127 of 16000 cyc
+16:04:57.847 > >>> automated session started: 10 reps; press the disc to assist / turn a return around
+16:04:57.849 > ### [36s] switched to SESSION mode
+16:04:57.850 > ### [36s] session type: AUTOMATED (reps run on their own)
+16:04:57.975 > ### [36s] RETRACTING: ROD IN (finger straightening to min); press to turn around
+16:04:57.979 > S x  18029 um  target  18227 um  u    +0  F      0 mN  Fcmd     0 mN         th_d  55858  ref  55522 mdeg  ROD-IN   rep  0  duty   0%       fault 0/0/0/0/0  irq 2081/2137 of 16000 cyc
+16:04:58.166 > S x  18029 um  target  17909 um  u    +0  F      2 mN  Fcmd     0 mN         th_d  55473  ref  53829 mdeg  ROD-IN   rep  0  duty   0%       fault 0/0/0/0/0  irq 2082/2137 of 16000 cyc
+16:04:58.340 > S x  18641 um  target  17617 um  u  -583  F      0 mN  Fcmd     0 mN         th_d  54418  ref  52136 mdeg  ROD-IN   rep  0  duty   0%       fault 0/0/0/0/0  irq 2348/2361 of 16000 cyc
+16:04:58.501 > S x  17317 um  target  17275 um  u    +0  F      0 mN  Fcmd     0 mN         th_d  52983  ref  50443 mdeg  ROD-IN   rep  0  duty   0%       fault 0/0/0/0/0  irq 2083/2363 of 16000 cyc
+16:04:58.831 > S x  18067 um  target  16932 um  u  -594  F      0 mN  Fcmd     0 mN         th_d  51385  ref  48750 mdeg  ROD-IN   rep  0  duty   0%       fault 0/0/0/0/0  irq 2299/2363 of 16000 cyc
+16:04:58.956 > S x  16805 um  target  16589 um  u    +0  F     -5 mN  Fcmd     0 mN         th_d  49726  ref  47056 mdeg  ROD-IN   rep  0  duty   0%       fault 0/0/0/0/0  irq 2072/2363 of 16000 cyc
+16:04:59.210 > S x  16255 um  target  16247 um  u    +0  F      0 mN  Fcmd     0 mN         th_d  48044  ref  45363 mdeg  ROD-IN   rep  0  duty   0%       fault 0/0/0/0/0  irq 2074/2363 of 16000 cyc
+16:04:59.389 > S x  16218 um  target  15904 um  u  -518  F     -1 mN  Fcmd     0 mN         th_d  46354  ref  43670 mdeg  ROD-IN   rep  0  duty   0%       fault 0/0/0/0/0  irq 2272/2363 of 16000 cyc
+16:04:59.509 > S x  15493 um  target  15562 um  u    +0  F     -1 mN  Fcmd     0 mN         th_d  44662  ref  41977 mdeg  ROD-IN   rep  0  duty   0%       fault 0/0/0/0/0  irq 2042/2363 of 16000 cyc
+16:04:59.765 > S x  15481 um  target  15219 um  u    +0  F     -2 mN  Fcmd     0 mN         th_d  42970  ref  40284 mdeg  ROD-IN   rep  0  duty   0%       fault 0/0/0/0/0  irq 2055/2363 of 16000 cyc
+16:04:59.970 > S x  14906 um  target  14877 um  u    +0  F      0 mN  Fcmd     0 mN         th_d  41276  ref  38590 mdeg  ROD-IN   rep  0  duty   0%       fault 0/0/0/0/0  irq 2030/2363 of 16000 cyc
+16:05:00.163 > S x  15393 um  target  14534 um  u  -568  F     -4 mN  Fcmd     0 mN         th_d  39583  ref  36897 mdeg  ROD-IN   rep  0  duty   0%       fault 0/0/0/0/0  irq 2308/2363 of 16000 cyc
+16:05:00.291 > S x  14281 um  target  14191 um  u    +0  F     -1 mN  Fcmd     0 mN         th_d  38077  ref  36706 mdeg  ROD-IN   rep  0  duty   0%       fault 0/0/0/0/0  irq 2039/2363 of 16000 cyc
+16:05:00.545 > S x  14831 um  target  13849 um  u  -580  F     -3 mN  Fcmd     0 mN         th_d  37255  ref  36706 mdeg  ROD-IN   rep  0  duty   0%       fault 0/0/0/0/0  irq 2200/2363 of 16000 cyc
+16:05:00.737 > S x  13657 um  target  13506 um  u    +0  F      0 mN  Fcmd     0 mN         th_d  36908  ref  36706 mdeg  ROD-IN   rep  0  duty   0%       fault 0/0/0/0/0  irq 2035/2363 of 16000 cyc
+16:05:01.042 > S x  13407 um  target  13164 um  u    +0  F      2 mN  Fcmd     0 mN         th_d  36777  ref  36706 mdeg  ROD-IN   rep  0  duty   0%       fault 0/0/0/0/0  irq 2083/2363 of 16000 cyc
+16:05:01.102 > S x  13582 um  target  12821 um  u  -559  F     -1 mN  Fcmd     0 mN         th_d  36730  ref  36706 mdeg  ROD-IN   rep  0  duty   0%       fault 0/0/0/0/0  irq 2203/2363 of 16000 cyc
+16:05:01.232 > ### [39s] at min, holding 1000 ms
+16:05:01.295 > S x  12633 um  target  12479 um  u    +0  F     -2 mN  Fcmd     0 mN         th_d  36714  ref  36706 mdeg  HOLD-MIN rep  0  duty   0%       fault 0/0/0/0/0  irq 1954/2363 of 16000 cyc
+16:05:01.586 > S x  14906 um  target  12136 um  u  -600  F      0 mN  Fcmd     0 mN         th_d  36709  ref  36706 mdeg  HOLD-MIN rep  0  duty   0%       fault 0/0/0/0/0  irq 2137/2363 of 16000 cyc
+16:05:01.775 > S x  12058 um  target  12096 um  u    +0  F      0 mN  Fcmd     0 mN         th_d  36707  ref  36706 mdeg  HOLD-MIN rep  0  duty   0%       fault 0/0/0/0/0  irq 1960/2363 of 16000 cyc
+16:05:01.984 > S x  12045 um  target  12095 um  u    +0  F      0 mN  Fcmd     0 mN         th_d  36706  ref  36706 mdeg  HOLD-MIN rep  0  duty   0%       fault 0/0/0/0/0  irq 1950/2363 of 16000 cyc
+16:05:02.149 > S x  12058 um  target  12095 um  u    +0  F      0 mN  Fcmd     0 mN         th_d  36706  ref  36706 mdeg  HOLD-MIN rep  0  duty   0%       fault 0/0/0/0/0  irq 1932/2363 of 16000 cyc
+16:05:02.206 > ### [40s] rep 1 of 10: ROD OUT, robot drives to 55861 mdeg (100% of range); press to go further
+16:05:02.334 > S x  12045 um  target  12100 um  u    +0  F      0 mN  Fcmd     0 mN         th_d  36722  ref  37290 mdeg  ROD-OUT  rep  0  duty   0%       fault 0/0/0/0/0  irq 2371/2408 of 16000 cyc
+16:05:02.531 > S x  12045 um  target  12253 um  u    +0  F      2 mN  Fcmd     0 mN         th_d  37212  ref  38984 mdeg  ROD-OUT  rep  0  duty   0%       fault 0/0/0/0/0  irq 2360/2419 of 16000 cyc
+16:05:02.742 > S x  12070 um  target  12581 um  u  +571  F      0 mN  Fcmd     0 mN         th_d  38341  ref  40677 mdeg  ROD-OUT  rep  0  duty   0%       fault 0/0/0/0/0  irq 2567/2614 of 16000 cyc
+16:05:02.887 > ### [41s] FORCE DETECTED 620 mN: ASSISTING: rod out past the robot top, toward your max
+16:05:03.015 > S x  13444 um  target  12934 um  u  -536  F    620 mN  Fcmd   120 mN         th_d  39864  ref  42421 mdeg  ROD-OUT  rep  0  duty   0%       fault 0/0/0/0/0  irq 2617/2622 of 16000 cyc
+16:05:03.232 > S x  13270 um  target  13277 um  u    +0  F   3585 mN  Fcmd  3085 mN         th_d  53039  ref  44114 mdeg  ROD-OUT  rep  0  duty   0%       fault 0/0/0/0/0  irq 2514/2629 of 16000 cyc
+16:05:03.351 > S x  13407 um  target  13619 um  u    +0  F   2189 mN  Fcmd  1689 mN         th_d  55861  ref  45807 mdeg  ROD-OUT  rep  0  duty   0%       fault 0/0/0/0/0  irq 2504/2659 of 16000 cyc
+16:05:03.544 > S x  13594 um  target  13962 um  u  +565  F   1477 mN  Fcmd   977 mN         th_d  55861  ref  47500 mdeg  ROD-OUT  rep  0  duty   0%       fault 0/0/0/0/0  irq 2591/2668 of 16000 cyc
+16:05:03.780 > S x  14094 um  target  14304 um  u    +0  F   1577 mN  Fcmd  1077 mN         th_d  55861  ref  49194 mdeg  ROD-OUT  rep  0  duty   0%       fault 0/0/0/0/0  irq 2434/2669 of 16000 cyc
+16:05:03.894 > S x  14631 um  target  14647 um  u    +0  F   2742 mN  Fcmd  2242 mN         th_d  55861  ref  50887 mdeg  ROD-OUT  rep  0  duty   0%       fault 0/0/0/0/0  irq 2535/2686 of 16000 cyc
+16:05:04.087 > S x  14644 um  target  14990 um  u  +564  F   4342 mN  Fcmd  3842 mN         th_d  55861  ref  52580 mdeg  ROD-OUT  rep  0  duty   1%       fault 0/0/0/0/0  irq 2600/2686 of 16000 cyc
+16:05:04.380 > S x  15043 um  target  15332 um  u    +0  F   1485 mN  Fcmd   985 mN         th_d  55861  ref  54273 mdeg  ROD-OUT  rep  0  duty   1%       fault 0/0/0/0/0  irq 2441/2691 of 16000 cyc
+16:05:04.383 > ### [43s] force released
+16:05:04.570 > S x  15331 um  target  15675 um  u  +564  F   -244 mN  Fcmd     0 mN         th_d  55606  ref  55861 mdeg  ROD-OUT  rep  0  duty   1%       fault 0/0/0/0/0  irq 2547/2691 of 16000 cyc
+16:05:04.703 > S x  16068 um  target  16017 um  u    +0  F     -1 mN  Fcmd     0 mN         th_d  55663  ref  55861 mdeg  ROD-OUT  rep  0  duty   1%       fault 0/0/0/0/0  irq 2478/2691 of 16000 cyc
+16:05:04.934 > S x  15930 um  target  16360 um  u  +567  F      0 mN  Fcmd     0 mN         th_d  55769  ref  55861 mdeg  ROD-OUT  rep  0  duty   1%       fault 0/0/0/0/0  irq 2553/2691 of 16000 cyc
+16:05:05.124 > S x  16343 um  target  16702 um  u  +564  F      0 mN  Fcmd     0 mN         th_d  55824  ref  55861 mdeg  ROD-OUT  rep  0  duty   1%       fault 0/0/0/0/0  irq 2552/2691 of 16000 cyc
+16:05:05.343 > ### [43s] rep 1 counted: robot top reached, holding 2000 ms (longer while you press)
+16:05:05.344 > S x  16655 um  target  17045 um  u  +566  F      0 mN  Fcmd     0 mN         th_d  55848  ref  55861 mdeg  HOLD-MAX rep  1  duty   1%       fault 0/0/0/0/0  irq 2162/2691 of 16000 cyc
+16:05:05.601 > S x  17467 um  target  17387 um  u    +0  F      2 mN  Fcmd     0 mN         th_d  55856  ref  55861 mdeg  HOLD-MAX rep  1  duty   1%       fault 0/0/0/0/0  irq 2126/2691 of 16000 cyc
+16:05:05.665 > S x  17055 um  target  17730 um  u  +578  F      4 mN  Fcmd     0 mN         th_d  55859  ref  55861 mdeg  HOLD-MAX rep  1  duty   1%       fault 0/0/0/0/0  irq 2180/2691 of 16000 cyc
+16:05:05.927 > S x  17492 um  target  18016 um  u  +571  F     18 mN  Fcmd     0 mN         th_d  55860  ref  55861 mdeg  HOLD-MAX rep  1  duty   1%       fault 0/0/0/0/0  irq 2195/2691 of 16000 cyc
+16:05:06.109 > S x  17729 um  target  18017 um  u    +0  F    333 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  1  duty   1%       fault 0/0/0/0/0  irq 2050/2691 of 16000 cyc
+16:05:06.484 > S x  17729 um  target  18017 um  u    +0  F      4 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  1  duty   1%       fault 0/0/0/0/0  irq 2022/2691 of 16000 cyc
+16:05:06.606 > S x  17729 um  target  18017 um  u    +0  F     33 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  1  duty   1%       fault 0/0/0/0/0  irq 2059/2691 of 16000 cyc
+16:05:06.670 > S x  17729 um  target  18017 um  u    +0  F     91 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  1  duty   1%       fault 0/0/0/0/0  irq 2068/2691 of 16000 cyc
+16:05:06.877 > ### [45s] FORCE DETECTED 1250 mN: ASSISTING: taking the finger to your max (hold waits)
+16:05:07.004 > S x  17729 um  target  18017 um  u    +0  F   1250 mN  Fcmd   750 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  1  duty   1%       fault 0/0/0/0/0  irq 2026/2691 of 16000 cyc
+16:05:07.134 > S x  17729 um  target  18017 um  u    +0  F   5212 mN  Fcmd  4712 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  1  duty   1%       fault 0/0/0/0/0  irq 2081/2691 of 16000 cyc
+16:05:07.262 > ### [45s] RETRACTING: ROD IN (finger straightening to min); press to turn around
+16:05:07.265 > ### [45s] rep effort: mean press 781 mN (full press 2500), peak 61707 mdeg; robot drives the full range
+16:05:07.327 > S x  17729 um  target  18017 um  u    +0  F   8649 mN  Fcmd  8149 mN         th_d  55861  ref  55116 mdeg  ROD-IN   rep  1  duty   1%       fault 0/0/0/0/0  irq 2118/2691 of 16000 cyc
+16:05:07.560 > S x  17742 um  target  18017 um  u    +0  F  10313 mN  Fcmd  9813 mN         th_d  55861  ref  53423 mdeg  ROD-IN   rep  1  duty   1%       fault 0/0/0/0/0  irq 2092/2691 of 16000 cyc
+16:05:07.672 > S x  17742 um  target  18017 um  u    +0  F  11664 mN  Fcmd 11164 mN         th_d  55861  ref  51730 mdeg  ROD-IN   rep  1  duty   1%       fault 0/0/0/0/0  irq 2109/2691 of 16000 cyc
+16:05:07.920 > S x  17742 um  target  18017 um  u    +0  F  13247 mN  Fcmd 12747 mN         th_d  55861  ref  50036 mdeg  ROD-IN   rep  1  duty   1%       fault 0/0/0/0/0  irq 2082/2691 of 16000 cyc
+16:05:08.138 > S x  17729 um  target  18017 um  u    +0  F  14068 mN  Fcmd 13568 mN         th_d  55861  ref  48343 mdeg  ROD-IN   rep  1  duty   1%       fault 0/0/0/0/0  irq 2101/2691 of 16000 cyc
+16:05:08.385 > S x  17729 um  target  18017 um  u    +0  F  14012 mN  Fcmd 13512 mN         th_d  55861  ref  46650 mdeg  ROD-IN   rep  1  duty   1%       fault 0/0/0/0/0  irq 2109/2691 of 16000 cyc
+16:05:08.688 > S x  17729 um  target  18017 um  u    +0  F  14002 mN  Fcmd 13502 mN         th_d  55861  ref  44957 mdeg  ROD-IN   rep  1  duty   1%       fault 0/0/0/0/0  irq 2081/2691 of 16000 cyc
+16:05:08.689 > S x  17729 um  target  18017 um  u    +0  F  13926 mN  Fcmd 13426 mN         th_d  55861  ref  43264 mdeg  ROD-IN   rep  1  duty   1%       fault 0/0/0/0/0  irq 2100/2691 of 16000 cyc
+16:05:08.944 > S x  17729 um  target  18017 um  u    +0  F  13569 mN  Fcmd 13069 mN         th_d  55861  ref  41570 mdeg  ROD-IN   rep  1  duty   1%       fault 0/0/0/0/0  irq 2090/2691 of 16000 cyc
+16:05:09.212 > S x  17729 um  target  18017 um  u    +0  F   8560 mN  Fcmd  8060 mN         th_d  55861  ref  39877 mdeg  ROD-IN   rep  1  duty   1%       fault 0/0/0/0/0  irq 2090/2691 of 16000 cyc
+16:05:09.385 > S x  17729 um  target  18017 um  u    +0  F   1350 mN  Fcmd   850 mN         th_d  55861  ref  38184 mdeg  ROD-IN   rep  1  duty   1%       fault 0/0/0/0/0  irq 2091/2691 of 16000 cyc
+16:05:09.448 > ### [48s] force released
+16:05:09.576 > S x  17729 um  target  17744 um  u    +0  F    203 mN  Fcmd     0 mN         th_d  52256  ref  36706 mdeg  ROD-IN   rep  1  duty   1%       fault 0/0/0/0/0  irq 2110/2691 of 16000 cyc
+16:05:09.774 > S x  18366 um  target  17401 um  u  -578  F    454 mN  Fcmd     0 mN         th_d  44425  ref  36706 mdeg  ROD-IN   rep  1  duty   1%       fault 0/0/0/0/0  irq 2335/2691 of 16000 cyc
+16:05:09.830 > ### [48s] FORCE DETECTED 1817 mN: during retract: hold it to turn around
+16:05:09.959 > S x  17067 um  target  17237 um  u    +0  F   4346 mN  Fcmd  3846 mN         th_d  55861  ref  36706 mdeg  ROD-IN   rep  1  duty   1%       fault 0/0/0/0/0  irq 2071/2691 of 16000 cyc
+16:05:09.962 > ### [48s] press turned the retract around: ROD OUT again (rep 2)
+16:05:10.191 > S x  17017 um  target  17580 um  u  +573  F   9722 mN  Fcmd  9222 mN         th_d  55861  ref  38230 mdeg  ROD-OUT  rep  1  duty   1%       fault 0/0/0/0/0  irq 2606/2691 of 16000 cyc
+16:05:10.393 > S x  17217 um  target  17922 um  u  +579  F   9113 mN  Fcmd  8613 mN         th_d  55861  ref  39923 mdeg  ROD-OUT  rep  1  duty   1%       fault 0/0/0/0/0  irq 2621/2691 of 16000 cyc
+16:05:10.517 > S x  17754 um  target  18017 um  u    +0  F   8901 mN  Fcmd  8401 mN         th_d  55861  ref  41617 mdeg  ROD-OUT  rep  1  duty   1%       fault 0/0/0/0/0  irq 2473/2694 of 16000 cyc
+16:05:10.731 > S x  17754 um  target  18017 um  u    +0  F   8880 mN  Fcmd  8380 mN         th_d  55861  ref  43310 mdeg  ROD-OUT  rep  1  duty   1%       fault 0/0/0/0/0  irq 2453/2694 of 16000 cyc
+16:05:10.912 > S x  17742 um  target  18017 um  u    +0  F   9000 mN  Fcmd  8500 mN         th_d  55861  ref  45003 mdeg  ROD-OUT  rep  1  duty   1%       fault 0/0/0/0/0  irq 2434/2694 of 16000 cyc
+16:05:11.166 > S x  17742 um  target  18017 um  u    +0  F   9201 mN  Fcmd  8701 mN         th_d  55861  ref  46696 mdeg  ROD-OUT  rep  1  duty   1%       fault 0/0/0/0/0  irq 2463/2694 of 16000 cyc
+16:05:11.370 > S x  17754 um  target  18017 um  u    +0  F   8964 mN  Fcmd  8464 mN         th_d  55861  ref  48389 mdeg  ROD-OUT  rep  1  duty   1%       fault 0/0/0/0/0  irq 2453/2694 of 16000 cyc
+16:05:11.563 > S x  17754 um  target  18017 um  u    +0  F   7007 mN  Fcmd  6507 mN         th_d  55861  ref  50083 mdeg  ROD-OUT  rep  1  duty   1%       fault 0/0/0/0/0  irq 2462/2694 of 16000 cyc
+16:05:11.691 > S x  17754 um  target  18017 um  u    +0  F    772 mN  Fcmd   272 mN         th_d  55861  ref  51776 mdeg  ROD-OUT  rep  1  duty   1%       fault 0/0/0/0/0  irq 2453/2694 of 16000 cyc
+16:05:11.693 > ### [50s] force released
+16:05:11.951 > S x  17754 um  target  17751 um  u    +0  F      2 mN  Fcmd     0 mN         th_d  54815  ref  53469 mdeg  ROD-OUT  rep  1  duty   1%       fault 0/0/0/0/0  irq 2459/2694 of 16000 cyc
+16:05:12.139 > S x  17754 um  target  17563 um  u    +0  F      0 mN  Fcmd     0 mN         th_d  54227  ref  55162 mdeg  ROD-OUT  rep  1  duty   1%       fault 0/0/0/0/0  irq 2458/2694 of 16000 cyc
+16:05:12.267 > ### [50s] rep 2 counted: robot top reached, holding 2000 ms (longer while you press)
+16:05:12.367 > S x  17754 um  target  17715 um  u    +0  F      0 mN  Fcmd     0 mN         th_d  54776  ref  55861 mdeg  HOLD-MAX rep  2  duty   1%       fault 0/0/0/0/0  irq 2032/2694 of 16000 cyc
+16:05:12.492 > S x  17742 um  target  17881 um  u    +0  F      2 mN  Fcmd     0 mN         th_d  55373  ref  55861 mdeg  HOLD-MAX rep  2  duty   1%       fault 0/0/0/0/0  irq 2040/2694 of 16000 cyc
+16:05:12.746 > S x  17754 um  target  17964 um  u    +0  F     -3 mN  Fcmd     0 mN         th_d  55670  ref  55861 mdeg  HOLD-MAX rep  2  duty   1%       fault 0/0/0/0/0  irq 2022/2694 of 16000 cyc
+16:05:12.924 > S x  17754 um  target  17997 um  u    +0  F      0 mN  Fcmd     0 mN         th_d  55792  ref  55861 mdeg  HOLD-MAX rep  2  duty   1%       fault 0/0/0/0/0  irq 2049/2694 of 16000 cyc
+16:05:13.137 > S x  17754 um  target  18010 um  u    +0  F      4 mN  Fcmd     0 mN         th_d  55837  ref  55861 mdeg  HOLD-MAX rep  2  duty   1%       fault 0/0/0/0/0  irq 2031/2694 of 16000 cyc
+16:05:13.395 > S x  17754 um  target  18014 um  u    +0  F      2 mN  Fcmd     0 mN         th_d  55853  ref  55861 mdeg  HOLD-MAX rep  2  duty   1%       fault 0/0/0/0/0  irq 2058/2694 of 16000 cyc
+16:05:13.607 > S x  17742 um  target  18016 um  u    +0  F      5 mN  Fcmd     0 mN         th_d  55858  ref  55861 mdeg  HOLD-MAX rep  2  duty   1%       fault 0/0/0/0/0  irq 2021/2694 of 16000 cyc
+16:05:13.731 > S x  17754 um  target  18016 um  u    +0  F      0 mN  Fcmd     0 mN         th_d  55860  ref  55861 mdeg  HOLD-MAX rep  2  duty   0%       fault 0/0/0/0/0  irq 2058/2694 of 16000 cyc
+16:05:13.913 > S x  17754 um  target  18017 um  u    +0  F      1 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  2  duty   0%       fault 0/0/0/0/0  irq 2051/2694 of 16000 cyc
+16:05:14.157 > S x  17754 um  target  18017 um  u    +0  F      1 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  2  duty   0%       fault 0/0/0/0/0  irq 2022/2694 of 16000 cyc
+16:05:14.277 > ### [52s] RETRACTING: ROD IN (finger straightening to min); press to turn around
+16:05:14.279 > ### [52s] rep effort: mean press 3201 mN (full press 2500), peak 58694 mdeg; robot drives the full range
+16:05:14.342 > S x  17754 um  target  17999 um  u    +0  F      0 mN  Fcmd     0 mN         th_d  55797  ref  54870 mdeg  ROD-IN   rep  2  duty   0%       fault 0/0/0/0/0  irq 2098/2694 of 16000 cyc
+16:05:14.462 > ### [53s] FORCE DETECTED 1995 mN: during retract: hold it to turn around
+16:05:14.727 > S x  17754 um  target  17958 um  u    +0  F   1995 mN  Fcmd  1495 mN         th_d  55861  ref  53177 mdeg  ROD-IN   rep  2  duty   0%       fault 0/0/0/0/0  irq 2093/2694 of 16000 cyc
+16:05:14.728 > ### [53s] press turned the retract around near the top: ROD OUT again, no new rep (came down less than 50%)
+16:05:14.779 > S x  17754 um  target  18017 um  u    +0  F   9282 mN  Fcmd  8782 mN         th_d  55861  ref  52322 mdeg  ROD-OUT  rep  2  duty   0%       fault 0/0/0/0/0  irq 2435/2694 of 16000 cyc
+16:05:14.907 > S x  17742 um  target  18017 um  u    +0  F  10463 mN  Fcmd  9963 mN         th_d  55861  ref  54015 mdeg  ROD-OUT  rep  2  duty   0%       fault 0/0/0/0/0  irq 2462/2694 of 16000 cyc
+16:05:15.104 > S x  17754 um  target  18017 um  u    +0  F   9904 mN  Fcmd  9404 mN         th_d  55861  ref  55709 mdeg  ROD-OUT  rep  2  duty   0%       fault 0/0/0/0/0  irq 2454/2694 of 16000 cyc
+16:05:15.105 > ### [53s] back at the top (rep 2 not counted again), holding 2000 ms
+16:05:15.324 > S x  17754 um  target  18017 um  u    +0  F   9647 mN  Fcmd  9147 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  2  duty   0%       fault 0/0/0/0/0  irq 2055/2694 of 16000 cyc
+16:05:15.583 > S x  17742 um  target  18017 um  u    +0  F   9354 mN  Fcmd  8854 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  2  duty   0%       fault 0/0/0/0/0  irq 2025/2694 of 16000 cyc
+16:05:15.786 > S x  17754 um  target  18017 um  u    +0  F   8951 mN  Fcmd  8451 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  2  duty   0%       fault 0/0/0/0/0  irq 2055/2694 of 16000 cyc
+16:05:15.915 > S x  17742 um  target  18017 um  u    +0  F   9461 mN  Fcmd  8961 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  2  duty   0%       fault 0/0/0/0/0  irq 2025/2694 of 16000 cyc
+16:05:16.108 > S x  17754 um  target  18017 um  u    +0  F   8671 mN  Fcmd  8171 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  2  duty   0%       fault 0/0/0/0/0  irq 2036/2694 of 16000 cyc
+16:05:16.350 > S x  17754 um  target  18017 um  u    +0  F   6551 mN  Fcmd  6051 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  2  duty   0%       fault 0/0/0/0/0  irq 2026/2694 of 16000 cyc
+16:05:16.598 > S x  17754 um  target  18017 um  u    +0  F   6021 mN  Fcmd  5521 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  2  duty   0%       fault 0/0/0/0/0  irq 2055/2694 of 16000 cyc
+16:05:16.660 > S x  17754 um  target  18017 um  u    +0  F   2457 mN  Fcmd  1957 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  2  duty   0%       fault 0/0/0/0/0  irq 2063/2694 of 16000 cyc
+16:05:16.840 > ### [55s] force released
+16:05:16.897 > S x  17754 um  target  18017 um  u    +0  F     39 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  2  duty   0%       fault 0/0/0/0/0  irq 2040/2694 of 16000 cyc
+16:05:17.088 > S x  17754 um  target  18017 um  u    +0  F      1 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  2  duty   0%       fault 0/0/0/0/0  irq 2060/2694 of 16000 cyc
+16:05:17.216 > ### [55s] RETRACTING: ROD IN (finger straightening to min); press to turn around
+16:05:17.362 > S x  17754 um  target  17961 um  u    +0  F    119 mN  Fcmd     0 mN         th_d  55662  ref  54320 mdeg  ROD-IN   rep  2  duty   0%       fault 0/0/0/0/0  irq 2118/2694 of 16000 cyc
+16:05:17.425 > ### [56s] FORCE DETECTED 1550 mN: during retract: hold it to turn around
+16:05:17.553 > S x  17754 um  target  18017 um  u    +0  F   4768 mN  Fcmd  4268 mN         th_d  55861  ref  52627 mdeg  ROD-IN   rep  2  duty   0%       fault 0/0/0/0/0  irq 2096/2694 of 16000 cyc
+16:05:17.617 > ### [56s] press turned the retract around near the top: ROD OUT again, no new rep (came down less than 50%)
+16:05:17.745 > S x  17754 um  target  18017 um  u    +0  F   9157 mN  Fcmd  8657 mN         th_d  55861  ref  52839 mdeg  ROD-OUT  rep  2  duty   0%       fault 0/0/0/0/0  irq 2463/2694 of 16000 cyc
+16:05:17.999 > S x  17754 um  target  18017 um  u    +0  F   5950 mN  Fcmd  5450 mN         th_d  55861  ref  54532 mdeg  ROD-OUT  rep  2  duty   0%       fault 0/0/0/0/0  irq 2453/2694 of 16000 cyc
+16:05:18.062 > ### [56s] force released
+16:05:18.064 > ### [56s] back at the top (rep 2 not counted again), holding 2000 ms
+16:05:18.191 > S x  17754 um  target  18017 um  u    +0  F    135 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  2  duty   0%       fault 0/0/0/0/0  irq 2059/2694 of 16000 cyc
+16:05:18.344 > S x  17754 um  target  18016 um  u    +0  F      3 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  2  duty   0%       fault 0/0/0/0/0  irq 2031/2694 of 16000 cyc
+16:05:18.509 > S x  17754 um  target  18016 um  u    +0  F      0 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  2  duty   0%       fault 0/0/0/0/0  irq 2032/2694 of 16000 cyc
+16:05:18.767 > S x  17754 um  target  18016 um  u    +0  F      3 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  2  duty   0%       fault 0/0/0/0/0  irq 2060/2694 of 16000 cyc
+16:05:19.009 > S x  17754 um  target  18016 um  u    +0  F     -6 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  2  duty   0%       fault 0/0/0/0/0  irq 2051/2694 of 16000 cyc
+16:05:19.070 > S x  17754 um  target  18016 um  u    +0  F      1 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  2  duty   0%       fault 0/0/0/0/0  irq 2059/2694 of 16000 cyc
+16:05:19.328 > S x  17754 um  target  18016 um  u    +0  F     -3 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  2  duty   0%       fault 0/0/0/0/0  irq 2079/2694 of 16000 cyc
+16:05:19.573 > S x  17767 um  target  18016 um  u    +0  F     -5 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  2  duty   0%       fault 0/0/0/0/0  irq 2060/2694 of 16000 cyc
+16:05:19.743 > S x  17754 um  target  18016 um  u    +0  F     -9 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  2  duty   0%       fault 0/0/0/0/0  irq 2071/2694 of 16000 cyc
+16:05:20.130 > S x  17767 um  target  18016 um  u    +0  F    -12 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  2  duty   0%       fault 0/0/0/0/0  irq 2059/2694 of 16000 cyc
+16:05:20.131 > ### [58s] RETRACTING: ROD IN (finger straightening to min); press to turn around
+16:05:20.185 > S x  17754 um  target  18015 um  u    +0  F    -13 mN  Fcmd     0 mN         th_d  55856  ref  55497 mdeg  ROD-IN   rep  2  duty   0%       fault 0/0/0/0/0  irq 2117/2694 of 16000 cyc
+16:05:20.289 > S x  17767 um  target  17906 um  u    +0  F    -18 mN  Fcmd     0 mN         th_d  55461  ref  53804 mdeg  ROD-IN   rep  2  duty   0%       fault 0/0/0/0/0  irq 2126/2694 of 16000 cyc
+16:05:20.534 > S x  17767 um  target  17612 um  u    +0  F    -24 mN  Fcmd     0 mN         th_d  54398  ref  52111 mdeg  ROD-IN   rep  2  duty   0%       fault 0/0/0/0/0  irq 2107/2694 of 16000 cyc
+16:05:20.728 > S x  17892 um  target  17269 um  u  -547  F    -22 mN  Fcmd     0 mN         th_d  52960  ref  50417 mdeg  ROD-IN   rep  2  duty   0%       fault 0/0/0/0/0  irq 2233/2694 of 16000 cyc
+16:05:20.968 > S x  17105 um  target  16927 um  u    +0  F    -26 mN  Fcmd     0 mN         th_d  51360  ref  48724 mdeg  ROD-IN   rep  2  duty   0%       fault 0/0/0/0/0  irq 2070/2694 of 16000 cyc
+16:05:21.197 > S x  16655 um  target  16584 um  u    +0  F    -24 mN  Fcmd     0 mN         th_d  49700  ref  47031 mdeg  ROD-IN   rep  2  duty   0%       fault 0/0/0/0/0  irq 2081/2694 of 16000 cyc
+16:05:21.301 > S x  16518 um  target  16242 um  u    +0  F    -20 mN  Fcmd     0 mN         th_d  48018  ref  45338 mdeg  ROD-IN   rep  2  duty   0%       fault 0/0/0/0/0  irq 2052/2694 of 16000 cyc
+16:05:21.525 > S x  15993 um  target  15899 um  u    +0  F    -20 mN  Fcmd     0 mN         th_d  46329  ref  43645 mdeg  ROD-IN   rep  2  duty   0%       fault 0/0/0/0/0  irq 2079/2694 of 16000 cyc
+16:05:21.740 > S x  15905 um  target  15557 um  u  -521  F    -21 mN  Fcmd     0 mN         th_d  44637  ref  41951 mdeg  ROD-IN   rep  2  duty   0%       fault 0/0/0/0/0  irq 2305/2694 of 16000 cyc
+16:05:21.984 > S x  15293 um  target  15214 um  u    +0  F    -21 mN  Fcmd     0 mN         th_d  42944  ref  40258 mdeg  ROD-IN   rep  2  duty   0%       fault 0/0/0/0/0  irq 2043/2694 of 16000 cyc
+16:05:22.112 > S x  15418 um  target  14871 um  u  -540  F    -16 mN  Fcmd     0 mN         th_d  41251  ref  38565 mdeg  ROD-IN   rep  2  duty   0%       fault 0/0/0/0/0  irq 2305/2694 of 16000 cyc
+16:05:22.333 > S x  14619 um  target  14529 um  u    +0  F    -22 mN  Fcmd     0 mN         th_d  39558  ref  36872 mdeg  ROD-IN   rep  2  duty   0%       fault 0/0/0/0/0  irq 2066/2694 of 16000 cyc
+16:05:22.523 > S x  14556 um  target  14186 um  u  -523  F    -14 mN  Fcmd     0 mN         th_d  38060  ref  36706 mdeg  ROD-IN   rep  2  duty   0%       fault 0/0/0/0/0  irq 2287/2694 of 16000 cyc
+16:05:22.805 > S x  14019 um  target  13844 um  u    +0  F    -34 mN  Fcmd     0 mN         th_d  37247  ref  36706 mdeg  ROD-IN   rep  2  duty   0%       fault 0/0/0/0/0  irq 2051/2694 of 16000 cyc
+16:05:22.869 > ### [61s] FORCE DETECTED 632 mN: during retract: hold it to turn around
+16:05:22.995 > S x  13569 um  target  13501 um  u    +0  F    632 mN  Fcmd   132 mN         th_d  36936  ref  36706 mdeg  ROD-IN   rep  2  duty   0%       fault 0/0/0/0/0  irq 2059/2694 of 16000 cyc
+16:05:23.058 > ### [61s] press turned the retract around: ROD OUT again (rep 3)
+16:05:23.060 > S x  13507 um  target  13381 um  u    +0  F   3339 mN  Fcmd  2839 mN         th_d  47634  ref  36850 mdeg  ROD-OUT  rep  2  duty   0%       fault 0/0/0/0/0  irq 2442/2694 of 16000 cyc
+16:05:23.330 > S x  13494 um  target  13724 um  u    +0  F   5336 mN  Fcmd  4836 mN         th_d  55861  ref  38543 mdeg  ROD-OUT  rep  2  duty   0%       fault 0/0/0/0/0  irq 2443/2694 of 16000 cyc
+16:05:23.513 > S x  13532 um  target  14066 um  u  +572  F   6641 mN  Fcmd  6141 mN         th_d  55861  ref  40237 mdeg  ROD-OUT  rep  2  duty   0%       fault 0/0/0/0/0  irq 2590/2694 of 16000 cyc
+16:05:23.772 > S x  13957 um  target  14409 um  u  +568  F   7300 mN  Fcmd  6800 mN         th_d  55861  ref  41930 mdeg  ROD-OUT  rep  2  duty   0%       fault 0/0/0/0/0  irq 2603/2694 of 16000 cyc
+16:05:23.976 > S x  15356 um  target  14752 um  u  -545  F   7382 mN  Fcmd  6882 mN         th_d  55861  ref  43623 mdeg  ROD-OUT  rep  2  duty   0%       fault 0/0/0/0/0  irq 2660/2694 of 16000 cyc
+16:05:24.104 > S x  15143 um  target  15094 um  u    +0  F   7029 mN  Fcmd  6529 mN         th_d  55861  ref  45316 mdeg  ROD-OUT  rep  2  duty   0%       fault 0/0/0/0/0  irq 2535/2694 of 16000 cyc
+16:05:24.315 > S x  15293 um  target  15437 um  u    +0  F   6690 mN  Fcmd  6190 mN         th_d  55861  ref  47009 mdeg  ROD-OUT  rep  2  duty   0%       fault 0/0/0/0/0  irq 2519/2694 of 16000 cyc
+16:05:24.533 > S x  15418 um  target  15779 um  u  +565  F   6342 mN  Fcmd  5842 mN         th_d  55861  ref  48703 mdeg  ROD-OUT  rep  2  duty   0%       fault 0/0/0/0/0  irq 2615/2694 of 16000 cyc
+16:05:24.725 > S x  15880 um  target  16122 um  u    +0  F   6013 mN  Fcmd  5513 mN         th_d  55861  ref  50396 mdeg  ROD-OUT  rep  2  duty   0%       fault 0/0/0/0/0  irq 2451/2694 of 16000 cyc
+16:05:25.009 > S x  16505 um  target  16464 um  u    +0  F   5790 mN  Fcmd  5290 mN         th_d  55861  ref  52089 mdeg  ROD-OUT  rep  2  duty   1%       fault 0/0/0/0/0  irq 2532/2706 of 16000 cyc
+16:05:25.125 > S x  17255 um  target  16807 um  u  -531  F   5379 mN  Fcmd  4879 mN         th_d  55861  ref  53782 mdeg  ROD-OUT  rep  2  duty   1%       fault 0/0/0/0/0  irq 2664/2706 of 16000 cyc
+16:05:25.317 > S x  16755 um  target  17149 um  u  +566  F   4770 mN  Fcmd  4270 mN         th_d  55861  ref  55475 mdeg  ROD-OUT  rep  2  duty   1%       fault 0/0/0/0/0  irq 2596/2706 of 16000 cyc
+16:05:25.401 > ### [64s] rep 3 counted: robot top reached, holding 2000 ms (longer while you press)
+16:05:25.545 > S x  17130 um  target  17492 um  u  +565  F   3843 mN  Fcmd  3343 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  3  duty   1%       fault 0/0/0/0/0  irq 2181/2706 of 16000 cyc
+16:05:25.732 > S x  17929 um  target  17835 um  u    +0  F   1135 mN  Fcmd   635 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  3  duty   1%       fault 0/0/0/0/0  irq 2126/2706 of 16000 cyc
+16:05:25.734 > ### [64s] force released
+16:05:26.103 > S x  17729 um  target  18017 um  u    +0  F    -63 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  3  duty   1%       fault 0/0/0/0/0  irq 2068/2706 of 16000 cyc
+16:05:26.103 > S x  17742 um  target  18017 um  u    +0  F    -35 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  3  duty   1%       fault 0/0/0/0/0  irq 2069/2706 of 16000 cyc
+16:05:26.356 > S x  17729 um  target  18017 um  u    +0  F    -39 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  3  duty   1%       fault 0/0/0/0/0  irq 2048/2706 of 16000 cyc
+16:05:26.651 > S x  17729 um  target  18017 um  u    +0  F    -40 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  3  duty   1%       fault 0/0/0/0/0  irq 2066/2706 of 16000 cyc
+16:05:26.773 > S x  17729 um  target  18017 um  u    +0  F    -38 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  3  duty   1%       fault 0/0/0/0/0  irq 2066/2706 of 16000 cyc
+16:05:26.902 > S x  17729 um  target  18017 um  u    +0  F    -30 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  3  duty   1%       fault 0/0/0/0/0  irq 2030/2706 of 16000 cyc
+16:05:27.180 > S x  17742 um  target  18017 um  u    +0  F    -36 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  3  duty   1%       fault 0/0/0/0/0  irq 2066/2706 of 16000 cyc
+16:05:27.349 > S x  17729 um  target  18017 um  u    +0  F    -41 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  3  duty   1%       fault 0/0/0/0/0  irq 2030/2706 of 16000 cyc
+16:05:27.535 > S x  17729 um  target  18017 um  u    +0  F    -45 mN  Fcmd     0 mN         th_d  55861  ref  55861 mdeg  HOLD-MAX rep  3  duty   1%       fault 0/0/0/0/0  irq 2039/2706 of 16000 cyc
+16:05:27.760 > ### [66s] RETRACTING: ROD IN (finger straightening to min); press to turn around
+16:05:27.761 > ### [66s] rep effort: mean press 3038 mN (full press 2500), peak 58559 mdeg; robot drives the full range
+16:05:27.761 > S x  17742 um  target  18002 um  u    +0  F    -45 mN  Fcmd     0 mN         th_d  55809  ref  54947 mdeg  ROD-IN   rep  3  duty   1%       fault 0/0/0/0/0  irq 2124/2706 of 16000 cyc
+16:05:27.884 > S x  17729 um  target  17826 um  u    +0  F    -47 mN  Fcmd     0 mN         th_d  55176  ref  53253 mdeg  ROD-IN   rep  3  duty   1%       fault 0/0/0/0/0  irq 2128/2706 of 16000 cyc
+16:05:28.148 > S x  17729 um  target  17501 um  u    +0  F    -47 mN  Fcmd     0 mN         th_d  53959  ref  51560 mdeg  ROD-IN   rep  3  duty   1%       fault 0/0/0/0/0  irq 2100/2706 of 16000 cyc
+16:05:28.361 > S x  17280 um  target  17158 um  u    +0  F    -23 mN  Fcmd     0 mN         th_d  52451  ref  49867 mdeg  ROD-IN   rep  3  duty   1%       fault 0/0/0/0/0  irq 2097/2706 of 16000 cyc
+16:05:28.547 > S x  17592 um  target  16815 um  u  -561  F    -12 mN  Fcmd     0 mN         th_d  50825  ref  48174 mdeg  ROD-IN   rep  3  duty   1%       fault 0/0/0/0/0  irq 2306/2706 of 16000 cyc
+16:05:28.789 > S x  16555 um  target  16473 um  u    +0  F    -11 mN  Fcmd     0 mN         th_d  49155  ref  46481 mdeg  ROD-IN   rep  3  duty   1%       fault 0/0/0/0/0  irq 2079/2706 of 16000 cyc
+16:05:28.910 > S x  18741 um  target  16130 um  u  -600  F    -12 mN  Fcmd     0 mN         th_d  47470  ref  44787 mdeg  ROD-IN   rep  3  duty   1%       fault 0/0/0/0/0  irq 2319/2706 of 16000 cyc
+16:05:29.100 > S x  15905 um  target  15788 um  u    +0  F    -15 mN  Fcmd     0 mN         th_d  45779  ref  43094 mdeg  ROD-IN   rep  3  duty   1%       fault 0/0/0/0/0  irq 2060/2706 of 16000 cyc
+16:05:29.319 > S x  18104 um  target  15445 um  u  -600  F    -15 mN  Fcmd     0 mN         th_d  44087  ref  41401 mdeg  ROD-IN   rep  3  duty   1%       fault 0/0/0/0/0  irq 2212/2706 of 16000 cyc
+16:05:29.544 > S x  15243 um  target  15103 um  u    +0  F    -17 mN  Fcmd     0 mN         th_d  42394  ref  39708 mdeg  ROD-IN   rep  3  duty   1%       fault 0/0/0/0/0  irq 2061/2706 of 16000 cyc
+16:05:29.744 > S x  17392 um  target  14760 um  u  -600  F    -13 mN  Fcmd     0 mN         th_d  40701  ref  38015 mdeg  ROD-IN   rep  3  duty   1%       fault 0/0/0/0/0  irq 2227/2706 of 16000 cyc
+16:05:29.891 > S x  14594 um  target  14418 um  u    +0  F    -13 mN  Fcmd     0 mN         th_d  39012  ref  36706 mdeg  ROD-IN   rep  3  duty   1%       fault 0/0/0/0/0  irq 2037/2706 of 16000 cyc
+16:05:30.102 > S x  16680 um  target  14075 um  u  -600  F    -12 mN  Fcmd     0 mN         th_d  37724  ref  36706 mdeg  ROD-IN   rep  3  duty   1%       fault 0/0/0/0/0  irq 2224/2706 of 16000 cyc
+16:05:30.394 > S x  13894 um  target  13732 um  u    +0  F    -12 mN  Fcmd     0 mN         th_d  37100  ref  36706 mdeg  ROD-IN   rep  3  duty   1%       fault 0/0/0/0/0  irq 2022/2706 of 16000 cyc
+16:05:30.521 > S x  13844 um  target  13390 um  u  -531  F    -13 mN  Fcmd     0 mN         th_d  36849  ref  36706 mdeg  ROD-IN   rep  3  duty   1%       fault 0/0/0/0/0  irq 2285/2706 of 16000 cyc
+16:05:30.752 > S x  13170 um  target  13047 um  u    +0  F    -14 mN  Fcmd     0 mN         th_d  36756  ref  36706 mdeg  ROD-IN   rep  3  duty   1%       fault 0/0/0/0/0  irq 2049/2706 of 16000 cyc
+16:05:30.919 > S x  13370 um  target  12705 um  u  -550  F    -13 mN  Fcmd     0 mN         th_d  36723  ref  36706 mdeg  ROD-IN   rep  3  duty   1%       fault 0/0/0/0/0  irq 2236/2706 of 16000 cyc
+16:05:30.981 > ### [69s] at min, holding 1000 ms
+16:05:31.095 > S x  12583 um  target  12362 um  u    +0  F    -14 mN  Fcmd     0 mN         th_d  36712  ref  36706 mdeg  HOLD-MIN rep  3  duty   1%       fault 0/0/0/0/0  irq 1951/2706 of 16000 cyc
+16:05:31.308 > S x  12070 um  target  12096 um  u    +0  F    -13 mN  Fcmd     0 mN         th_d  36708  ref  36706 mdeg  HOLD-MIN rep  3  duty   1%       fault 0/0/0/0/0  irq 1948/2706 of 16000 cyc
+16:05:31.548 > S x  11983 um  target  12096 um  u    +0  F    -14 mN  Fcmd     0 mN         th_d  36707  ref  36706 mdeg  HOLD-MIN rep  3  duty   1%       fault 0/0/0/0/0  irq 1948/2706 of 16000 cyc
+16:05:31.753 > S x  11995 um  target  12095 um  u    +0  F     -9 mN  Fcmd     0 mN         th_d  36706  ref  36706 mdeg  HOLD-MIN rep  3  duty   1%       fault 0/0/0/0/0  irq 1948/2706 of 16000 cyc
+16:05:31.867 > S x  11983 um  target  12095 um  u    +0  F     -9 mN  Fcmd     0 mN         th_d  36706  ref  36706 mdeg  HOLD-MIN rep  3  duty   1%       fault 0/0/0/0/0  irq 1939/2706 of 16000 cyc
+16:05:31.989 > ### [70s] rep 4 of 10: ROD OUT, robot drives to 55861 mdeg (100% of range); press to go further
+16:05:32.108 > S x  11983 um  target  12133 um  u    +0  F    -13 mN  Fcmd     0 mN         th_d  36827  ref  37968 mdeg  ROD-OUT  rep  3  duty   1%       fault 0/0/0/0/0  irq 2368/2706 of 16000 cyc
+16:05:32.363 > S x  13345 um  target  12376 um  u  -578  F    -11 mN  Fcmd     0 mN         th_d  37604  ref  39661 mdeg  ROD-OUT  rep  3  duty   1%       fault 0/0/0/0/0  irq 2612/2706 of 16000 cyc
+16:05:32.556 > S x  12558 um  target  12718 um  u    +0  F    -12 mN  Fcmd     0 mN         th_d  38902  ref  41354 mdeg  ROD-OUT  rep  3  duty   1%       fault 0/0/0/0/0  irq 2498/2706 of 16000 cyc
+16:05:32.663 > S x  12720 um  target  13061 um  u  +564  F    -10 mN  Fcmd     0 mN         th_d  40444  ref  43047 mdeg  ROD-OUT  rep  3  duty   1%       fault 0/0/0/0/0  irq 2589/2706 of 16000 cyc
+16:05:32.901 > S x  12957 um  target  13403 um  u  +568  F    -10 mN  Fcmd     0 mN         th_d  42082  ref  44741 mdeg  ROD-OUT  rep  3  duty   1%       fault 0/0/0/0/0  irq 2566/2706 of 16000 cyc
+16:05:33.113 > S x  13544 um  target  13746 um  u    +0  F    -14 mN  Fcmd     0 mN         th_d  43757  ref  46434 mdeg  ROD-OUT  rep  3  duty   1%       fault 0/0/0/0/0  irq 2409/2706 of 16000 cyc
+16:05:33.332 > S x  14044 um  target  14089 um  u    +0  F     -9 mN  Fcmd     0 mN         th_d  45444  ref  48127 mdeg  ROD-OUT  rep  3  duty   1%       fault 0/0/0/0/0  irq 2510/2706 of 16000 cyc
+16:05:33.668 > S x  14244 um  target  14431 um  u    +0  F    -11 mN  Fcmd     0 mN         th_d  47135  ref  49820 mdeg  ROD-OUT  rep  3  duty   1%       fault 0/0/0/0/0  irq 2524/2706 of 16000 cyc
+16:05:33.668 > S x  14406 um  target  14774 um  u  +565  F    -11 mN  Fcmd     0 mN         th_d  48827  ref  51513 mdeg  ROD-OUT  rep  3  duty   2%       fault 0/0/0/0/0  irq 2581/2706 of 16000 cyc
+16:05:33.671 < s
+16:05:33.791 > >>> STOPPED (reset to clear)
+16:05:33.793 > ### [72s] FAULT 4 (pid 0, actuator 0, force 0, adm 0): MOTOR OFF, reset to clear
+16:05:33.920 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:05:35.914 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:05:37.974 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:05:39.940 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:05:41.948 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:05:43.926 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:05:45.904 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:05:47.970 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:05:49.913 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:05:51.939 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:05:53.940 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:05:56.053 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:05:57.865 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:05:59.849 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:01.986 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:04.044 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:05.912 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:08.062 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:09.874 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:12.165 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:13.860 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:16.155 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:17.915 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:20.144 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:22.022 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:24.037 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:25.855 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:28.053 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:29.898 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:32.108 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:33.870 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:36.047 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:37.921 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:40.048 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:41.918 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:44.057 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:45.889 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:48.076 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:49.954 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:52.018 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:53.920 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:56.014 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:57.885 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:06:59.970 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:07:01.858 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:07:03.901 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:07:07.028 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:07:08.096 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:07:09.882 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:07:11.958 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:07:13.854 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:07:15.861 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:07:17.836 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:07:19.903 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:07:21.971 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:07:23.835 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:07:25.900 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:07:28.218 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:07:29.889 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:07:32.197 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:07:33.914 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:07:35.857 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:07:37.909 > S x  14506 um  target  14853 um  u  +564  F    -11 mN  Fcmd     0 mN         th_d  49217  ref  51903 mdeg  ROD-OUT  rep  3  duty   2%       fault 4/0/0/0/0  irq 24/2706 of 16000 cyc
+16:07:39.472 < s

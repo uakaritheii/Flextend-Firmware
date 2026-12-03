@@ -40,11 +40,19 @@
 //    first; the 50:1 P8 damps itself). If D is added later, filter the pot before it.
 #define LOOP_RATE_HZ            1000.0f               // [design] C3's requirement: >= 1 kHz, jitter <= 10 us (2026-11-18)
 #define CTRL_IRQ_PRIORITY       2                     // [design] below force DMA (1), above SysTick (15)
-#define PID_KP                  0.5f                  // [design] Helen OK: starting value (check run only), retune after the motor fit
-#define PID_KI                  0.5f                  // [design] same
+// 2026-11-25 (step 2.2, test/test_rod_model, check run on a test-B rod model): the loop is a dead-band
+// on/off controller in practice. Kp 0.25-4 /mm changes the ramp lag only 0.31-0.35 mm; the I term changes
+// nothing once each direction has its measured start duty, so it is off. The motor fit for tuning was
+// rejected (CONTROL_LOG 2026-11-20), so nothing here depends on it.
+#define PID_KP                  0.5f    // [design] 2026-11-25: full duty at 1.2 mm error (4x dead-band). Model sweep: Kp
+                                        // barely matters (lag 0.31-0.35 mm for 0.25-4); the lower end keeps duty gentle
+#define PID_KI                  0.0f    // [design] 2026-11-25: off. Was 0.5 (untuned). Model: no change in lag, hold or
+                                        // settling with the per-direction start duty; one less unjustified number
 #define PID_DEADBAND_MM         0.30f   // [derived] max(3 sigma pot = 0.06 mm, P8_BACKLASH_MM 0.3), test B 2026-11-20, Helen OK
-#define PID_U_START             0.49f   // [measurement] lowest start-up duty in test B (retract 0.49-0.51, extend 0.55):
+#define PID_U_START             0.49f   // [measurement] retract start-up duty in test B (0.49-0.51):
                                         // minimum-duty compensation in pid_pos (Helen OK 2026-11-20). Lowest value so it never overdrives.
+#define PID_U_START_EXT         0.55f   // [measurement] extend start-up duty in test B (0.55, 0.55). 2026-11-25: with one shared
+                                        // 0.49 a small extend error gave ~0.52 and waited (model: extend lag 0.58 -> 0.31 mm)
 #define PID_U_MAX               0.60f   // [derived] lowest tested duty that moves both ways (start-up 0.49-0.55), coast
                                         // <= 0.47 mm; 0.7+ coasts 1-4.7 mm. Test B 2026-11-20, Helen OK.
 // ~6.5 mm/s at 0.60 (test B). Without PID_U_START the PI output below ~0.5 did not move the rod (start-stop
@@ -97,7 +105,9 @@
 #define FINGER_B_NMS_RAD        0.0011f   // [source] Tsakonas 2023 Table 8 scaling law
 #define FINGER_J_KGM2           5.54e-5f  // [derived] 3 cylinders + parallel-axis theorem
 
-// 7. Mid level: admittance in FORCE units. Force = load cell on a bench disc (knuckle press),
+// 7. Mid level: FORCE-TO-ANGLE map in admittance form (2026-11-25 naming: the disc is NOT between finger and
+//    device, so this is a command from a press, not interaction admittance; it becomes admittance when the
+//    planned finger sensor is in the force path). Force = load cell on a bench disc (knuckle press),
 //    touch gate = FSR, OFF since 2026-11-20 (Helen: no FSR for now; ADM_USE_TOUCH_GATE). Shaping:
 //      F_cmd = max(0, F - F_DEADBAND_N)                       (gate off: force_in_shape with touched = true)
 //      F_cmd = touched ? max(0, F - F_DEADBAND_N) : 0          (gate on)
@@ -106,20 +116,33 @@
 //    to th_ref. Gate off: a hand RESTING on the disc above the dead-band flexes the finger.
 //    M_F and B_F are computed at run time from K (assist-as-needed changes K).
 //    F values from bench test A (2026-11-20, one session, Helen's hand): demo values, not general.
-#define ADM_WN_HZ               1.0f    // [design] Helen
-#define ADM_ZETA                1.0f    // [design] Helen: critically damped
+#define ADM_WN_HZ               1.0f    // [design] Helen. Reason (2026-11-25): it smooths the load cell's 10 Hz steps into a
+                                        // continuous target: a critically damped 2nd order at 1 Hz passes 10 Hz at
+                                        // ~1/(1 + (10/1)^2) = 1 % [derived]. Faster than the rod anyway (rod ~10 s, th_d < 1 s).
+#define ADM_ZETA                1.0f    // [design] Helen: critically damped (no overshoot past what the press asks)
 #define ADM_THETA_RANGE_RAD     (SAFE_THETA_MAX_RAD - SAFE_THETA_REST_RAD)  // [derived] 73 deg = 1.274 rad
 #define F_DEADBAND_N            0.5f    // [design] Helen 2026-11-20 ("move with less force"): >> noise 0.002 N and drift 0.024 N (test A),
                                         // below any deliberate press. Was 4.0 N (above resting hand weight). Kept at 0.5 N with the
                                         // touch gate off (Helen 2026-11-20, option 1 of 3): hand OFF the disc between presses, or tare
                                         // with the hand resting.
 #define F_FULL_N                2.5f    // [design] Helen 2026-11-20: full flexion at a light press (~250 g). Was 5.95 N (test A press)
+#define F_IDLE_MAX_N            (0.5f * F_DEADBAND_N)  // [design] 2026-11-25: admittance/session start is refused unless the
+                                        // resting reading |F| < this (re-tare with key z). 0.25 N keeps >= 0.25 N between the
+                                        // idle reading and the start of motion; ~10x the test A drift 0.024 N. Idle reached
+                                        // 0.46 N in logs 210559/214845 (tare drift): that start would now be refused.
 #define ADM_USE_TOUCH_GATE      0       // [design] Helen 2026-11-20: FSR not used for intent for now. 1 = gate back on
 #define FSR_TOUCH_RAW           1000    // [derived] untouched <= 18 raw, touched >= 3004 raw (test A), Helen OK. Gate on only
 #define ADM_K_F_N_RAD           ((F_FULL_N - F_DEADBAND_N) / ADM_THETA_RANGE_RAD)  // [derived] 1.57 N/rad: 73 deg at F_FULL_N, ~36.5 deg per N above the dead-band
 #define ADM_WN_RAD_S            (2.0f * CTRL_PI * ADM_WN_HZ)                // [derived] 6.28 rad/s
-#define ADM_M_F(K)              ((K) / (ADM_WN_RAD_S * ADM_WN_RAD_S))      // [derived] M_F = K/wn^2; 0.0388 N s^2/rad at K_F
-#define ADM_B_F(K)              (2.0f * ADM_ZETA * (K) / ADM_WN_RAD_S)     // [derived] B_F = 2 zeta sqrt(K M_F) = 2 zeta K/wn; 0.487 N s/rad at K_F
+#define ADM_M_F(K)              ((K) / (ADM_WN_RAD_S * ADM_WN_RAD_S))      // [derived] M_F = K/wn^2; 0.0398 N s^2/rad at K_F 1.57
+#define ADM_B_F(K)              (2.0f * ADM_ZETA * (K) / ADM_WN_RAD_S)     // [derived] B_F = 2 zeta sqrt(K M_F) = 2 zeta K/wn; 0.500 N s/rad at K_F 1.57
+// Calibration press (high_level/press_cal, 2026-11-25): F_full per person replaces F_FULL_N for K (and the
+// assist-as-needed target) once measured; F_FULL_N stays the default until then. RAM only, like the profile.
+#define PRESS_CAL_WINDOW_MS     4000u   // [design] long enough for one press and release at the load cell's 10/s
+#define PRESS_CAL_PLATEAU_FRAC  0.5f    // [design] readings >= half the peak = the steady part of the press
+#define PRESS_CAL_MIN_SAMPLES   3u      // [design] >= 0.3 s on the plateau (3 load-cell readings): a tap is refused
+#define PRESS_CAL_F_MIN_N       (2.0f * F_DEADBAND_N)  // [design] 1.0 N: at least half of the press is above the dead-band
+#define PRESS_CAL_F_MAX_N       (0.5f * SAFE_F_MAX_N)  // [design] 13.35 N: a normal press stays 2x below the force cutoff
 
 // 8. High level: assist-as-needed in the session (2026-11-20). Robot share a_j of the person's range:
 //    robot top = theta_min + a_j (theta_max - theta_min); presses (admittance) take the finger the rest
@@ -132,6 +155,11 @@
 //    Replaces the earlier K-adapting draft (K, g per rad, K_min, K_max): not used anywhere.
 #define THETA_TARGET_RAD        (60.0f * CTRL_PI / 180.0f)  // [source] inside 33-73 deg functional MCP range (Hume 1990)
 #define T_MOVE_S                3.0f    // [test input] minimum-jerk move, https://pubmed.ncbi.nlm.nih.gov/4020415/
+// 2026-11-25: OFF by default. The "effort" is a press on a separate disc, not finger effort, and the motor does
+// all the finger motion either way, so lowering the robot share doesn't withdraw physical help; the cited rule
+// adapts from tracking error, not a pad force. Triggered mode (session) is the defended active mode until the
+// planned finger-to-device force sensor exists. 1 = experimental "adaptive range" (all values below apply).
+#define AAN_ENABLE              0       // [design] 2026-11-25 (delegated; to confirm with the advisor)
 #define AAN_F                   0.9f    // [design] Helen, draft, to discuss with advisor: forgetting factor
 #define AAN_G                   (1.0f - AAN_F)  // [derived] so e = 1 every rep keeps a at 1 (steady state g/(1 - f) = 1)
 #define AAN_F_TARGET_N          F_FULL_N  // [design] 2026-11-20: the light press that already means full flexion
@@ -169,12 +197,21 @@
 // DUTY_REST_FRAC full, admittance ignores force (F_cmd = 0) and the rod returns to rest; force comes
 // back below DUTY_RESUME_FRAC. Stops C3's OVERUSE fault leaving the finger flexed. C3's fault stays
 // as the backstop. C3's two constants are private to actuator.c and can't be checked at build time.
-#ifdef HEAT_FILL_PER_MS                 // build override, same macro C3's actuator.c reads (demo, control.ini)
-#define DUTY_FILL_PER_MS        ((uint32_t)(HEAT_FILL_PER_MS))  // [design] Helen 2026-11-20: demo 3 = 25 % duty
+#define DUTY_FILL_PER_MS        4u      // [source] C3, actuator.c HEAT_FILL_PER_MS (P8 rated 20 %). The 25 % demo
+                                        // override (2026-11-20) was removed 2026-11-25: no datasheet value above 20 %.
+#ifdef ACT_HEAT_MAX_MS
+#define DUTY_HEAT_MAX_MS        (0u + (ACT_HEAT_MAX_MS))  // [design] presentation build only: same -D as C3's actuator.c
 #else
-#define DUTY_FILL_PER_MS        4u      // [source] C3, actuator.c HEAT_FILL_PER_MS (P8 rated 20 %)
+#define DUTY_HEAT_MAX_MS        10000u  // [source] C3, actuator.c: full = 10 s nonstop
 #endif
-#define DUTY_HEAT_MAX           (10000u * DUTY_FILL_PER_MS)  // [source] C3, actuator.c:29: full = 10 s nonstop
+#define DUTY_HEAT_MAX           (DUTY_HEAT_MAX_MS * DUTY_FILL_PER_MS)
+// Presentation build (control.ini [env:control_demo], Helen + C3 OK 2026-11-26, "change back later"):
+// DEMO_NO_DUTY_GUARD 1 = the guard never rests the motor and the session never waits for duty; C3's bucket
+// 120 s (ACT_HEAT_MAX_MS) is then the only duty stop (motor off where it is, RESET). P8 can run above its
+// 20 % rating there. Every other build: 0.
+#ifndef DEMO_NO_DUTY_GUARD
+#define DEMO_NO_DUTY_GUARD      0
+#endif
 #define DUTY_REST_FRAC          0.50f   // [design] Helen 2026-11-20: leaves 50 % for the return
 #define DUTY_RESUME_FRAC        0.20f   // [design] Helen 2026-11-20: 50 -> 20 % = 12 s with the motor off
 #define DUTY_ROD_SPEED_ON_MM_S  3.8f    // [measurement] rough: rod travel / motor-on time from 200 ms samples, log
@@ -241,5 +278,26 @@
 #define RESIST_LAG_RAD          (RESIST_LAG_DEG * CTRL_PI / 180.0f)           // [derived]
 #define RESIST_KEEP_RAD         (RESIST_KEEP_DEG * CTRL_PI / 180.0f)          // [derived]
 #define RESIST_MIN_PROGRESS_RAD (RESIST_MIN_PROGRESS_DEG * CTRL_PI / 180.0f)  // [derived]
+
+// 11. Progressive spring mode (high_level/spring, 2026-12-02, advisor idea via Helen). Active mode: anchor at the
+// profile's theta_min, the person's press bends the finger against a virtual spring that gets stiffer as they
+// get stronger (like adding weight). Sim: seniorproj/sims/sc47_progressive_spring.py (check run, made-up people).
+//    F_full = SPRING_F_START_FRAC x calibration press x SPRING_STEP^level, kept in [PRESS_CAL_F_MIN_N, PRESS_CAL_F_MAX_N]
+//    K      = (F_full - F_DEADBAND_N) / (profile theta_max - theta_min)    [derived; F_full = press that reaches their max]
+// After each set of SPRING_REPS_PER_SET tries: >= SPRING_UP_REPS reached -> level + 1; < SPRING_DOWN_REPS -> level - 1.
+// All [design] values below are placeholders Helen OK'd 2026-12-02 (to confirm with the advisor).
+#define SPRING_STEP             1.10f   // [design] Helen 2026-12-02: +10 % per level, like adding a plate
+#define SPRING_F_START_FRAC     0.60f   // [design] Helen 2026-12-02: level 0 = 60 % of the calibration press
+#define SPRING_LEVEL_MIN        (-10)   // [design] 2026-12-02: 1.10^-10 = 0.39; the F_full caps usually bind first
+#define SPRING_LEVEL_MAX        20      // [design] 2026-12-02: 1.10^20 = 6.7
+#define SPRING_REPS_PER_SET     10u     // [design] Helen 2026-12-02
+#define SPRING_UP_REPS          8u      // [design] Helen 2026-12-02: >= 8 of 10 reached -> heavier
+#define SPRING_DOWN_REPS        5u      // [design] Helen 2026-12-02: < 5 of 10 reached -> lighter
+#define SPRING_SETS             3u      // [design] 2026-12-02 (Claude, delegated): sets per session, then DONE
+#define SPRING_REACH_FRAC       0.90f   // [design] Helen 2026-12-02: a try is "reached" at 90 % of the range
+#define SPRING_START_FRAC       0.20f   // [design] 2026-12-02 (Claude): rod target above 20 % = a try started (a twitch isn't one)
+#define SPRING_REARM_FRAC       0.10f   // [design] 2026-12-02 (Claude): back below 10 % = the try ended; next try can start
+#define SPRING_SET_REST_S       30.0f   // [design] 2026-12-02 (Claude): placeholder rest between sets, force off
+// Finger back at theta_min (to apply the new K between sets): rod target within SESSION_ARRIVE_TOL_RAD.
 
 #endif

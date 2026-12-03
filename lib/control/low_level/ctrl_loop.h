@@ -1,6 +1,7 @@
 // Control loop: pid_pos in a TIM7 interrupt at LOOP_RATE_HZ, with the watchdog, overrun check
 // and fault latch. Board only. See README.md in this folder.
-// Two modes, chosen at ctrl_start():
+// Three modes, chosen at ctrl_start(). Without a reset: position -> admittance (rod settled), admittance ->
+// position (hand off, rod held), position or DONE session -> session (see the *_from_* functions below):
 //   POSITION:    target rod position from main (ctrl_set_target_mm). Bench, no hand.
 //   ADMITTANCE:  load-cell F -> stale/taring/F checks -> shaping (dead-band; FSR touch only if ADM_USE_TOUCH_GATE) -> admittance
 //                -> CAD table -> target (main's target ignored).
@@ -75,12 +76,27 @@ typedef struct {
 
 bool ctrl_init(void);               // motor off, loop not running, force sampling started. False on a fault.
 bool ctrl_start(ctrl_mode_t mode);  // starts the watchdog (can't be stopped) and the loop. Admittance:
-                                    // false (no fault) while the load cell is taring or not alive
+                                    // false (no fault) while the load cell is taring or not alive, or
+                                    // the idle reading |F| >= F_IDLE_MAX_N (re-tare first)
+bool ctrl_force_idle_ok(void);      // |F| < F_IDLE_MAX_N now (main loop; for the start checks and messages)
+bool ctrl_retare(void);             // start a load-cell tare (disc EMPTY). Refused (false) while a force mode
+                                    // runs (taring there is a fault) or, in position mode, while the rod
+                                    // moves. Main loop only.
 void ctrl_set_target_mm(float x_mm);   // position mode only
 bool ctrl_set_profile(const profile_t *p);  // copy a READY profile for session mode; false if not ready or a session runs (not DONE)
 bool ctrl_session_from_position(bool triggered);  // running position mode (or a DONE session) -> new session, no reset (keeps
                                             // the duty guard). triggered: each rep waits for a press.
-                                            // False (no fault) if no profile, other mode, or load cell taring
+                                            // False (no fault) if no profile, other mode, load cell taring,
+                                            // or idle |F| >= F_IDLE_MAX_N
+bool ctrl_admittance_from_position(void);   // running position mode, rod settled -> admittance, no reset (keeps
+                                            // the duty guard). False (no fault) if other mode, rod moving,
+                                            // load cell taring/not alive, or idle |F| >= F_IDLE_MAX_N
+bool ctrl_position_from_admittance(void);   // running admittance, hand off (idle |F|) -> position mode holding the
+                                            // rod where it is, no reset. False (no fault) if other mode,
+                                            // load cell taring/not alive, or idle |F| >= F_IDLE_MAX_N
+bool ctrl_set_f_full(float f_n);    // person's full-press force (calibration press) for K and the AAN target;
+                                    // false if outside [PRESS_CAL_F_MIN_N, PRESS_CAL_F_MAX_N] or a force mode runs
+float ctrl_get_f_full(bool *measured);  // current value (F_FULL_N until measured); measured may be NULL
 void ctrl_stop(void);               // motor off, latched. Safe from anywhere.
 void ctrl_get_status(ctrl_status_t *out);
 

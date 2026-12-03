@@ -58,8 +58,10 @@ static void aan_update(session_t *s)
     s->last_effort_n = mean;
     s->last_peak_rad = s->peak_meas;
     s->last_a = s->a;
-    s->a = fminf(fmaxf(p->aan_f * s->a + p->aan_g * e, p->aan_a_min), 1.0f);
-    s->aan_updates++;
+    if (p->aan_on) {
+        s->a = fminf(fmaxf(p->aan_f * s->a + p->aan_g * e, p->aan_a_min), 1.0f);
+    }
+    s->aan_updates++;                       // counts finished reps either way (effort is still reported)
 }
 
 bool session_init(session_t *s, const session_params_t *p, float theta_start_rad)

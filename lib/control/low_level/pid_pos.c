@@ -58,8 +58,13 @@ float pid_pos_step(pid_pos_t *st, float x_cmd_mm, float x_mm)
     // Minimum-duty compensation (2026-11-20): the P8 only starts moving near u_start, so map a
     // non-zero PI output onto [u_start, u_max] instead of waiting for the integrator to wind up.
     // |u| = u_max stays u_max; u = 0 stays 0. A bad u_start (outside [0, u_max)) turns it off.
-    if (u != 0.0f && p->u_start > 0.0f && p->u_start < p->u_max) {
-        float mag = p->u_start + fabsf(u) / p->u_max * (p->u_max - p->u_start);
+    // Extend can have its own start duty (u_start_ext); a bad one (outside (0, u_max)) falls back to u_start.
+    float us = p->u_start;
+    if (u > 0.0f && p->u_start_ext > 0.0f && p->u_start_ext < p->u_max) {
+        us = p->u_start_ext;
+    }
+    if (u != 0.0f && us > 0.0f && us < p->u_max) {
+        float mag = us + fabsf(u) / p->u_max * (p->u_max - us);
         u = u > 0.0f ? mag : -mag;
     }
     return u;

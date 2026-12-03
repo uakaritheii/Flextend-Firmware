@@ -25,12 +25,13 @@
 // The P8 is rated for a 20% duty cycle (time spent running). Leaky bucket:
 // every ms of driving adds 4, every ms stopped takes 1 away, so over a long run
 // the motor can't be on more than 1 ms in 5. Full = 10 s of nonstop driving.
-// Override from the build only (Helen 2026-11-20, demo): control.ini [env:control_bench] sets 3 (25 %).
-// C3's normal build (no override) keeps 4 = 20 %.
-#ifndef HEAT_FILL_PER_MS
 #define HEAT_FILL_PER_MS 4
+// Presentation build only (control.ini [env:control_demo], Helen + C3 OK 2026-11-26) sets a bigger bucket
+// with -D ACT_HEAT_MAX_MS. Every other build keeps 10 s.
+#ifndef ACT_HEAT_MAX_MS
+#define ACT_HEAT_MAX_MS  10000
 #endif
-#define HEAT_MAX         (10000 * HEAT_FILL_PER_MS)
+#define HEAT_MAX         (ACT_HEAT_MAX_MS * HEAT_FILL_PER_MS)
 
 // Placeholder: 5% and 95% of the ADC range, since the pot runs between 0 V and 3.3 V.
 // If the actuator stalls at an end stop before reaching one of these, the raw value

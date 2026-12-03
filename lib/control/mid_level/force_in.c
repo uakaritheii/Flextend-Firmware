@@ -30,6 +30,11 @@ float force_in_shape(float f_n, bool touched, float deadband_n)
     return f > 0.0f ? f : 0.0f;
 }
 
+bool force_in_idle_ok(float f_n, float max_n)
+{
+    return isfinite(f_n) && isfinite(max_n) && max_n > 0.0f && fabsf(f_n) < max_n;
+}
+
 bool force_in_touched(uint16_t fsr_raw, uint16_t threshold_raw)
 {
     return fsr_raw > threshold_raw;

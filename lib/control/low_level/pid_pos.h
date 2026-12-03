@@ -14,6 +14,8 @@ typedef struct {
     float deadband_mm;
     float u_max;                // 0 < u_max <= 1
     float u_start;              // 0 <= u_start < u_max: non-zero output mapped to [u_start, u_max] (0 = off)
+    float u_start_ext;          // extend (u > 0) only, if in (0, u_max): replaces u_start for that direction.
+                                // 0 = same as u_start (2026-11-25: the P8 starts at 0.55 out, 0.49 in, test B)
     float rate_max_mm_s;        // the followed target moves at most this fast (speed limit)
     float pot_min_mm, pot_max_mm;  // a position outside this window means a pot fault
     float dt_s;

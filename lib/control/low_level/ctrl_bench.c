@@ -1,7 +1,13 @@
 // Bench main for the control loop, used instead of C3's main.c in [env:control_bench] only.
-// Keys: g start position mode, a start admittance mode (knuckle presses the load-cell disc;
+// Keys: g start position mode, a start admittance mode, or switch to it from position mode with the rod
+// stopped (no reset); g in admittance with the hand off = back to position mode, rod held (knuckle presses the load-cell disc;
 // hand OFF it between presses; FSR only if ADM_USE_TOUCH_GATE), 1/2/3 target 8/12/16 mm and h hold here (position mode only), s or space stop
 // (reset to clear). Keep the load-cell disc EMPTY at power-up/reset: it tares then (~1.6 s).
+// f: calibration press (before start, position mode, or after a session is DONE): one comfortable press in
+// 4 s sets this person's full-press force (K, assist target). RAM only. p prints it with the profile.
+// l arms the fast log (3 s, every tick); after it, s to stop, then d prints it (FL lines; sims/fastlog_analyse.py).
+// z re-tares (disc EMPTY; before start or in position mode only). a / b / t are refused while the
+// resting force is >= F_IDLE_MAX_N (tare drift or a hand on the disc): hand off, or z, then retry.
 // Patient profile (position mode): e / r jog the rod out (finger bends) / in (finger straightens) by
 // JOG_STEP_DEG, n set min and m set max at the measured angle (refused while the rod moves), p print,
 // c clear. RAM only: lost at reset.
@@ -23,6 +29,9 @@
 #include "load_cell.h"
 #include "mid_level/mech.h"
 #include "high_level/profile.h"
+#include "fast_log.h"
+#include "high_level/press_cal.h"
+#include "mid_level/force_in.h"
 
 #define BENCH_TARGET_1_MM 8.0f      // [test input] inside the 6.38-24.61 mm clamp
 #define BENCH_TARGET_2_MM 12.0f     // [test input]
@@ -56,12 +65,38 @@ static bool position_running(const ctrl_status_t *st)
     return st->running && st->fault == CTRL_OK && st->mode == CTRL_MODE_POSITION;
 }
 
+// Why a position-mode key can't run now, and what to do (message text only, Helen 2026-11-25).
+static const char *not_position_why(const ctrl_status_t *st)
+{
+    if (st->fault != CTRL_OK) {
+        return "motor stopped (fault): press RESET on the board";
+    }
+    if (!st->running) {
+        return "start position mode first (g)";
+    }
+    return st->mode == CTRL_MODE_ADMITTANCE ? "admittance mode runs: hand off the disc, then g for position mode"
+                                            : "session runs: STOP (s) + RESET to change mode";
+}
+
+// Why g / a can't start now (a free start, not a switch).
+static const char *start_refused_why(const ctrl_status_t *st)
+{
+    if (st->fault != CTRL_OK) {
+        return "motor stopped (fault): press RESET on the board";
+    }
+    if (st->running) {
+        return st->mode == CTRL_MODE_POSITION ? "position mode already runs"
+                                              : "a mode already runs: STOP (s) + RESET to change mode";
+    }
+    return "load cell taring or not alive: wait ~2 s after reset";
+}
+
 static void jog(float dir)
 {
     ctrl_status_t st;
     ctrl_get_status(&st);
     if (!position_running(&st)) {
-        printf(">>> jog: start position mode first (g)\r\n");
+        printf(">>> jog refused: %s\r\n", not_position_why(&st));
         return;
     }
     if (!isfinite(jog_theta)) {
@@ -84,9 +119,12 @@ static void set_end(bool is_max)
 {
     ctrl_status_t st;
     ctrl_get_status(&st);
+    if (!position_running(&st)) {
+        printf(">>> set %s refused: %s\r\n", is_max ? "max" : "min", not_position_why(&st));
+        return;
+    }
     if (!settled(&st)) {
-        printf(">>> set %s refused: position mode, wait until the rod stops at the target\r\n",
-               is_max ? "max" : "min");
+        printf(">>> set %s refused: wait until the rod stops at the target\r\n", is_max ? "max" : "min");
         return;
     }
     float th = mech_theta_from_x(st.x_mm);
@@ -227,10 +265,18 @@ static void print_events(const ctrl_status_t *st)
         sum_n++;
         sum_effort += st->session_last_effort_n;
         best_peak = fmaxf(best_peak, st->session_last_peak_rad);
-        printf("### [%lds] ASSIST-AS-NEEDED: your effort %ld mN (target %ld), peak %ld mdeg; robot share %ld%% -> %ld%%\r\n",
-               now_s, (long)(st->session_last_effort_n * 1000.0f), (long)(AAN_F_TARGET_N * 1000.0f),
-               mdeg(st->session_last_peak_rad), (long)(st->session_last_assist * 100.0f + 0.5f),
-               (long)(st->session_assist * 100.0f + 0.5f));
+        bool ff_measured = false;
+        float ff = ctrl_get_f_full(&ff_measured);
+        long target_mn = (long)((ff_measured ? ff : AAN_F_TARGET_N) * 1000.0f);   // same rule as ctrl_loop.c
+        if (AAN_ENABLE) {
+            printf("### [%lds] ADAPTIVE RANGE (experimental): your effort %ld mN (target %ld), peak %ld mdeg; robot share %ld%% -> %ld%%\r\n",
+                   now_s, (long)(st->session_last_effort_n * 1000.0f), target_mn,
+                   mdeg(st->session_last_peak_rad), (long)(st->session_last_assist * 100.0f + 0.5f),
+                   (long)(st->session_assist * 100.0f + 0.5f));
+        } else {
+            printf("### [%lds] rep effort: mean press %ld mN (full press %ld), peak %ld mdeg; robot drives the full range\r\n",
+                   now_s, (long)(st->session_last_effort_n * 1000.0f), target_mn, mdeg(st->session_last_peak_rad));
+        }
     }
 
     // Force on the disc (raw load cell, with a little hysteresis for the text only).
@@ -263,6 +309,64 @@ static void print_profile(void)
            prof.has_max ? "" : "unset ", prof.has_max ? mdeg(prof.theta_max) : 0L,
            mdeg(prof.hard_min), mdeg(prof.hard_max), mdeg(prof.min_span),
            profile_ready(&prof) ? "READY" : "not ready");
+    bool measured;
+    float ff = ctrl_get_f_full(&measured);
+    printf(">>> full press: %ld mN (%s)\r\n", (long)(ff * 1000.0f), measured ? "measured, f" : "default F_FULL_N; f to measure");
+}
+
+// Calibration press (key f): main loop only, one reading per new load-cell sample, for PRESS_CAL_WINDOW_MS.
+static press_cal_t pcal;
+static bool pcal_on;
+static uint32_t pcal_t0, pcal_last_count;
+
+static void press_cal_begin(void)
+{
+    if (control_get_F_taring() || !control_get_F_alive() || !ctrl_force_idle_ok()) {
+        printf(">>> calibration press: load cell taring/not alive or resting force not under %ld mN (hand off, z)\r\n",
+               (long)(F_IDLE_MAX_N * 1000.0f));
+        return;
+    }
+    const press_cal_params_t p = {
+        .f_min_n = PRESS_CAL_F_MIN_N, .f_max_n = PRESS_CAL_F_MAX_N,
+        .plateau_frac = PRESS_CAL_PLATEAU_FRAC, .min_samples = PRESS_CAL_MIN_SAMPLES,
+    };
+    press_cal_start(&pcal, &p);
+    pcal_on = true;
+    pcal_t0 = HAL_GetTick();
+    pcal_last_count = control_get_F_count();
+    printf(">>> calibration press: in the next %lu s press the disc ONCE, a comfortable firm press (~1 s), then let go\r\n",
+           (unsigned long)(PRESS_CAL_WINDOW_MS / 1000u));
+}
+
+static void press_cal_poll(void)
+{
+    if (!pcal_on) {
+        return;
+    }
+    uint32_t cnt = control_get_F_count();
+    if (cnt != pcal_last_count) {
+        pcal_last_count = cnt;
+        press_cal_add(&pcal, control_get_F());
+    }
+    if (HAL_GetTick() - pcal_t0 < PRESS_CAL_WINDOW_MS) {
+        return;
+    }
+    pcal_on = false;
+    float f = 0.0f;
+    press_cal_status_t s = press_cal_result(&pcal, &f);
+    if (s != PRESS_CAL_OK) {
+        static const char *why[] = { "ok", "no press seen (or under the minimum)", "press too short (hold ~1 s)",
+                                     "press too hard (over the maximum)", "bad reading, try again" };
+        printf(">>> calibration press REFUSED: %s. Range %ld-%ld mN. Kept %ld mN\r\n", why[s],
+               (long)(PRESS_CAL_F_MIN_N * 1000.0f), (long)(PRESS_CAL_F_MAX_N * 1000.0f),
+               (long)(ctrl_get_f_full(NULL) * 1000.0f));
+    } else if (ctrl_set_f_full(f)) {
+        printf(">>> calibration press: full press = %ld mN -> this force bends to the max; used from the next start\r\n",
+               (long)(f * 1000.0f));
+    } else {
+        printf(">>> calibration press: %ld mN measured but not applied (force mode running: admittance -> g with the hand off; session -> DONE or stop)\r\n",
+               (long)(f * 1000.0f));
+    }
 }
 
 UART_HandleTypeDef hlpuart1;
@@ -307,28 +411,154 @@ static int get_key(uint8_t *key)
     return HAL_UART_Receive(&hlpuart1, key, 1, 0) == HAL_OK;
 }
 
+// Prints the fast log (~5 s at 115200 baud, blocks the main loop). Only with the motor latched off or the
+// loop not running: a blocked main loop would starve the load cell (stale fault) and delay the stop key.
+static void dump_fast_log(void)
+{
+    ctrl_status_t st;
+    ctrl_get_status(&st);
+    if (st.running && st.fault == CTRL_OK) {
+        printf(">>> fast log: stop first (s), then d\r\n");
+        return;
+    }
+    if (fast_log_armed()) {
+        printf(">>> fast log: still capturing (%lu so far)\r\n", (unsigned long)fast_log_count());
+        return;
+    }
+    uint32_t n = fast_log_count();
+    printf("FL BEGIN %lu dt_us %lu cols i,pot_raw,x_10um,xr_10um,duty_milli\r\n", (unsigned long)n,
+           (unsigned long)(1000000.0f / LOOP_RATE_HZ));
+    for (uint32_t i = 0; i < n; i++) {
+        fast_log_rec_t r;
+        fast_log_get(i, &r);
+        printf("FL,%lu,%u,%d,%d,%d\r\n", (unsigned long)i, (unsigned)r.pot_raw, (int)r.x_10um, (int)r.xr_10um,
+               (int)r.duty_milli);
+    }
+    printf("FL END\r\n");
+}
+
+// Message text only: true if the idle force is the only reason a start was refused (review 2026-11-25:
+// don't send someone to re-tare when the real reason is taring, a fault, or the wrong mode).
+static bool idle_is_the_reason(bool session)
+{
+    ctrl_status_t st;
+    ctrl_get_status(&st);
+    bool mode_ok = session ? (st.running && (st.mode == CTRL_MODE_POSITION ||
+                                             (st.mode == CTRL_MODE_SESSION && st.session_phase == SESSION_DONE)))
+                           : !st.running;
+    return mode_ok && st.fault == CTRL_OK && !control_get_F_taring() && control_get_F_alive() &&
+           !ctrl_force_idle_ok();
+}
+
+static void print_idle_refused(void)
+{
+    printf(">>> can't start: resting force %ld mN, must be under %ld mN. Hand OFF the disc; if still high, "
+           "z to re-tare (position mode or before start)\r\n",
+           (long)(control_get_F() * 1000.0f), (long)(F_IDLE_MAX_N * 1000.0f));
+}
+
+// Keys 1/2/3/h: position mode only. Elsewhere the target was ignored but the bench said "target 16 mm"
+// (Helen 2026-11-25): now refused with the reason. x_mm NaN = hold where the rod is.
+static void bench_target(float x_mm, const char *what)
+{
+    ctrl_status_t st;
+    ctrl_get_status(&st);
+    if (!position_running(&st)) {
+        printf(">>> %s refused: %s\r\n", what, not_position_why(&st));
+        return;
+    }
+    send_target(isfinite(x_mm) ? x_mm : st.x_mm);
+    jog_theta = NAN;
+    printf(">>> %s\r\n", what);
+}
+
 static void handle_key(uint8_t key)
 {
     ctrl_status_t st;
     switch (key) {
     case 'g':
-        printf(ctrl_start(CTRL_MODE_POSITION) ? ">>> position mode started\r\n"
-                                              : ">>> can't start (fault or running)\r\n");
+        ctrl_get_status(&st);
+        if (st.running && st.fault == CTRL_OK && st.mode == CTRL_MODE_ADMITTANCE) {
+            // Switch back from admittance, no reset (Helen OK 2026-11-25): hand off the disc first.
+            if (ctrl_position_from_admittance()) {
+                jog_theta = NAN;
+                cmd_x_mm = NAN;
+                printf(">>> position mode (from admittance, holding here): jog / targets / a / b / t\r\n");
+            } else {
+                ctrl_get_status(&st);
+                if (st.fault != CTRL_OK) {
+                    printf(">>> position refused: %s\r\n", not_position_why(&st));
+                } else if (control_get_F_taring() || !control_get_F_alive()) {
+                    printf(">>> position refused: load cell taring or not alive, wait and retry\r\n");
+                } else {
+                    printf(">>> position refused: resting force %ld mN, must be under %ld mN. Hand OFF the "
+                           "disc, then g\r\n", (long)(control_get_F() * 1000.0f), (long)(F_IDLE_MAX_N * 1000.0f));
+                }
+            }
+        } else if (ctrl_start(CTRL_MODE_POSITION)) {
+            printf(">>> position mode started\r\n");
+        } else {
+            ctrl_get_status(&st);
+            printf(">>> can't start: %s\r\n", start_refused_why(&st));
+        }
         break;
     case 'a':
-        printf(ctrl_start(CTRL_MODE_ADMITTANCE) ? (ADM_USE_TOUCH_GATE ? ">>> admittance mode started: finger on FSR, press the disc\r\n"
-                                                                        : ">>> admittance mode started: press the disc, hand OFF it between presses\r\n")
-                                                : ">>> can't start (fault, running, or load cell taring/not alive)\r\n");
-        break;
-    case '1': send_target(BENCH_TARGET_1_MM); jog_theta = NAN; printf(">>> target 8 mm\r\n"); break;
-    case '2': send_target(BENCH_TARGET_2_MM); jog_theta = NAN; printf(">>> target 12 mm\r\n"); break;
-    case '3': send_target(BENCH_TARGET_3_MM); jog_theta = NAN; printf(">>> target 16 mm\r\n"); break;
-    case 'h':
         ctrl_get_status(&st);
-        send_target(st.x_mm);
-        jog_theta = NAN;
-        printf(">>> hold here\r\n");
+        if (position_running(&st)) {
+            // Switch from position mode, no reset (Helen OK 2026-11-25). Status read again after a refusal:
+            // a failed setup latches a fault, and only RESET clears that (review 2026-11-25).
+            if (ctrl_admittance_from_position()) {
+                jog_theta = NAN;
+                cmd_x_mm = NAN;
+                printf(">>> admittance mode started (from position, no reset): press the disc, hand OFF it "
+                       "between presses. g (hand off) = back to position\r\n");
+            } else {
+                ctrl_get_status(&st);
+                if (st.fault != CTRL_OK) {
+                    printf(">>> admittance refused: %s\r\n", not_position_why(&st));
+                } else if (control_get_F_taring() || !control_get_F_alive()) {
+                    printf(">>> admittance refused: load cell taring or not alive, wait and retry\r\n");
+                } else if (!ctrl_force_idle_ok()) {
+                    print_idle_refused();
+                } else {
+                    // The loop's settled test (ramp done, motor off) is the only one left.
+                    printf(">>> admittance refused: rod still moving, wait until it stops, then a\r\n");
+                }
+            }
+        } else if (ctrl_start(CTRL_MODE_ADMITTANCE)) {
+            printf(ADM_USE_TOUCH_GATE ? ">>> admittance mode started: finger on FSR, press the disc\r\n"
+                                      : ">>> admittance mode started: press the disc, hand OFF it between presses\r\n");
+        } else if (idle_is_the_reason(false)) {
+            print_idle_refused();
+        } else {
+            ctrl_get_status(&st);
+            printf(">>> can't start: %s\r\n", start_refused_why(&st));
+        }
         break;
+    case 'f':
+        press_cal_begin();
+        break;
+    case 'l':
+        ctrl_get_status(&st);
+        if (!st.running || st.fault != CTRL_OK) {
+            // Nothing is captured while stopped, so arming now would only wipe the last capture (review).
+            printf(">>> fast log: not armed (loop not running or stopped). Last capture kept: d to print\r\n");
+            break;
+        }
+        printf(">>> fast log armed: next %lu ticks (%lu ms). Stop (s) after it, then d to print\r\n",
+               (unsigned long)fast_log_arm(fast_log_capacity()), (unsigned long)fast_log_capacity());
+        break;
+    case 'd':
+        dump_fast_log();
+        break;
+    case 'z':
+        printf(ctrl_retare() ? ">>> re-tare started (~1.6 s): keep the disc EMPTY and the hand still\r\n"
+                             : ">>> re-tare refused: rod still moving (wait), or admittance running (hand off, g first) / session running (stop + reset)\r\n");
+        break;
+    case '1': bench_target(BENCH_TARGET_1_MM, "target 8 mm"); break;
+    case '2': bench_target(BENCH_TARGET_2_MM, "target 12 mm"); break;
+    case '3': bench_target(BENCH_TARGET_3_MM, "target 16 mm"); break;
+    case 'h': bench_target(NAN, "hold here"); break;
     case 'e':
         jog(+1.0f);                         // rod out = finger bends
         break;
@@ -349,8 +579,15 @@ static void handle_key(uint8_t key)
         } else if (ctrl_session_from_position(key == 't')) {
             printf(">>> %s session started: %lu reps; press the disc to %s\r\n", key == 't' ? "TRIGGERED" : "automated",
                    (unsigned long)SESSION_REPS, key == 't' ? "start each rep / assist" : "assist / turn a return around");
+        } else if (idle_is_the_reason(true)) {
+            print_idle_refused();
         } else {
-            printf(">>> session: can't start (not in position mode / session not done, fault, or load cell taring)\r\n");
+            ctrl_get_status(&st);
+            bool from_ok = st.running && st.fault == CTRL_OK &&
+                           (st.mode == CTRL_MODE_POSITION ||
+                            (st.mode == CTRL_MODE_SESSION && st.session_phase == SESSION_DONE));
+            printf(">>> session: can't start: %s\r\n",
+                   from_ok ? "load cell taring or not alive, wait and retry" : not_position_why(&st));
         }
         break;
     case 's':
@@ -369,10 +606,14 @@ int main(void)
     board_init();
     bool ok = ctrl_init();
     bool prof_ok = profile_init(&prof, hard_min_rad(), hard_max_rad(), PROFILE_MIN_SPAN_RAD);
-    printf("\r\n>>> Control bench: g position, a admittance, 1/2/3 = 8/12/16 mm, h hold, s stop. init %s\r\n",
+    printf("\r\n>>> Control bench: g position, a admittance, 1/2/3 = 8/12/16 mm, h hold, z re-tare, s stop. init %s\r\n",
            ok ? "OK" : "FAULT");
-    printf(">>> profile (position mode): e/r jog rod out/in %ld mdeg, n set min, m set max, p print, c clear, b begin session, t triggered session. %s\r\n",
+    printf(">>> profile (position mode): e/r jog rod out/in %ld mdeg, n set min, m set max, p print, c clear, b begin session, t triggered session, f calibration press. %s\r\n",
            mdeg(JOG_STEP_RAD), prof_ok ? "OK" : "PROFILE PARAMS BAD");
+#if DEMO_NO_DUTY_GUARD
+    printf(">>> DEMO BUILD: duty protection OFF (no duty window, C3 limit %lu s). Presentation only; feel the "
+           "motor between runs. Normal use: flash control_bench\r\n", (unsigned long)(DUTY_HEAT_MAX_MS / 1000u));
+#endif
 
     uint32_t last_print = HAL_GetTick();
     uint32_t last_blink = last_print;
@@ -380,6 +621,7 @@ int main(void)
     while (1) {
         uint32_t now = HAL_GetTick();
         load_cell_update();                 // HX711 bit-bang: main loop only, never blocks
+        press_cal_poll();                   // calibration press window (key f), if running
         uint8_t key;
         if (get_key(&key)) {
             handle_key(key);

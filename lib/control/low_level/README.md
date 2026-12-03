@@ -1,13 +1,17 @@
 # Low-level control: rod position
 
-The low-level layer moves the P8 rod to a target position and holds it there. It is a PI
-controller on the pot reading. The layers above it (admittance, assist-as-needed) decide *where*
-the finger should be, turn that into a rod position with the CAD table, and hand it to this layer.
+The low-level layer moves the P8 rod to a target position and holds it there. Since 2026-11-25 it is a
+**P controller with a dead-band and a measured start duty per direction** (`pid_pos.c` still has the I
+term, set to 0). In practice it acts as an on/off controller with a dead-band, because the P8 only moves
+in a narrow duty band. Why: [docs/control_architecture.md](../../../docs/control_architecture.md), section 3,
+and `test/test_rod_model`. The layers above (force-to-angle map, session) decide *where* the finger should
+be, turn that into a rod position with the CAD table, and hand it to this layer.
 
-**Status:** tested on the PC, never run on the board. It won't build for the board until the
-TBD values below are filled in (`pio run -c control.ini -e control_bench` lists them).
+**Status:** runs on the board (position, admittance and session runs, 2026-11-20). The 2026-11-25 changes
+(P only, start duty per direction, fast log, shared `ctrl_core`, hardware float) are PC-tested and not yet
+run on the board.
 
-**Two modes**, chosen with `ctrl_start(mode)`:
+**Three modes**, chosen with `ctrl_start(mode)` (session below). Without a reset (2026-11-25): `a` in position mode with the rod stopped → admittance; `g` in admittance with the hand off → position, rod held; `b`/`t` → session:
 - `CTRL_MODE_POSITION`: main sets the rod target (`ctrl_set_target_mm`). Bench only, no hand.
 - `CTRL_MODE_ADMITTANCE`: each tick, pad force F (`../mid_level/force_in`) → stale-force and F checks
   → admittance θ_d (`../mid_level/adm`) → rod target from the CAD table (`../mid_level/mech`) → the
@@ -45,15 +49,16 @@ closes the loop: it reads the rod every period and works out the speed itself.
 Code: `ctrl_tick()` in `ctrl_loop.c` and `pid_pos_step()` in `pid_pos.c`.
 
 ```
-C3's checks (actuator_update). Fault → stop.
-x  = pot reading in mm.         x is NaN or outside 0–50 mm → pot fault → stop.
+Duty guard step, then C3's checks (actuator_update). Fault → stop.
+Force modes: force checks, then ctrl_core_step() (resistance → session → force-to-angle) → θ_d → x target.
+x  = pot reading in mm, median of the last 5.   NaN or outside POT_FAULT_MIN/MAX_MM → pot fault → stop.
 xc = target, kept inside [X_CMD_MIN_MM, X_CMD_MAX_MM].   A NaN target keeps the last one.
-e  = xc − x
-|e| < dead-band  →  u = 0 exactly (integral frozen)
-otherwise        →  u = Kp·e + Ki·∫e, limited to ±PID_U_MAX
-                    (the integral only grows while u isn't limited: anti-windup)
+xr = xc ramped at <= SAFE_X_RATE_MAX_MM_S (speed limit); e = xr − x
+|e| < dead-band  →  u = 0 exactly
+otherwise        →  u = Kp·e (Ki = 0), limited to ±PID_U_MAX, then mapped onto
+                    [PID_U_START_EXT, PID_U_MAX] extending / [PID_U_START, PID_U_MAX] retracting
 act_set_output(u): never pushes further out once the rod is at a limit.
-Refresh the watchdog. Record how long the tick took.
+Fast log record (if armed). Refresh the watchdog. Record how long the tick took.
 ```
 
 - **Target limits:** your CAD range (2.977 mm = finger straight, 25.59 mm = fully flexed) moved
@@ -74,14 +79,15 @@ Every fault **latches**: the motor goes off at once (`act_stop()`) and stays off
 | Target limits | `pid_pos_step()` | targets outside the CAD range minus the margin are cut to the limit |
 | Output limit | `pid_pos_step()`, `act_set_output()` | \|u\| ≤ `PID_U_MAX`, and never more than 1 |
 | Position guard | `act_set_output()` | at a limit, u can't push further out |
-| Pot fault | `pid_pos_step()` | position NaN or outside 0–50 mm (unplugged or shorted pot) |
+| Pot fault | `pid_pos_step()` | position NaN or outside `POT_FAULT_MIN_MM`–`POT_FAULT_MAX_MM` (3.3–27.7 mm; unplugged or shorted pot) |
 | C3's checks | `actuator_update()` (C3) | soft limits, rod not moving while driven (jam or stuck pot), > 20 % duty cycle |
 | Watchdog | `ctrl_tick()` | if the interrupt stops for 5 loop periods, the chip resets |
 | Too slow | `ctrl_tick()` | one tick took longer than a loop period |
 | Crash | `HardFault_Handler()` | any hard fault: motor pins pulled low with register writes |
 | Stop key | `ctrl_stop()` | the user stops it |
-| Stale force (admittance) | `force_in_stale_step()` | C3's force sample count unchanged for `SAFE_F_STALE_MS` (100 ms): F is frozen |
-| F check (admittance) | `force_in_check()` | F not finite, saturated, < 0 or > `SAFE_F_TRUST_MAX_N`, or > `SAFE_F_MAX_N` (cutoff; does NOT protect the finger while the sensor is a separate pad) |
+| Stale force (admittance) | `force_in_stale_step()` | the load cell sample count unchanged for `SAFE_F_STALE_MS` (200 ms): F is frozen |
+| F check (admittance) | `force_in_check()` | F not finite, saturated, or > `SAFE_F_MAX_N` (cutoff; does NOT protect the finger while the sensor is a separate pad). F < 0 is shaped to 0 |
+| Idle force at start | `ctrl_start()`, `ctrl_session_from_position()` | start refused unless resting \|F\| < `F_IDLE_MAX_N` (re-tare with `z`) |
 | Joint clamp (admittance) | `adm_step()` | θ_d kept in the tighter of the rod range and 0–73°, θ̇_d = 0 at the clamp |
 | Admittance fault | `adm_step()` | bad parameters or θ_d not finite |
 
@@ -99,7 +105,10 @@ admittance layer on θ_d before it becomes a rod position.
 
 | File | What it does |
 |---|---|
-| `pid_pos.h/.c` | The PI. Plain C, no hardware, so it runs in PC tests. `pid_pos_init()`, `pid_pos_step()` |
+| `pid_pos.h/.c` | The position controller (P + dead-band + start duty; I term available, set to 0). Plain C, PC-tested. `pid_pos_init()`, `pid_pos_step()` |
+| `ctrl_core.h/.c` | The mid + high level part of a tick (resistance, session, force-to-angle). Plain C: the board and the PC tests run the same function |
+| `duty_guard.h/.c` | Copy of C3's 20 % duty bucket; rests at 50 %, resumes at 20 % |
+| `fast_log.h/.c` | 3 s per-tick RAM log (raw pot, x, x_r, duty). Bench `l` arms, `d` prints (motor off only); `sims/fastlog_analyse.py` reads it |
 | `ctrl_loop.h/.c` | Timer interrupt, watchdog, fault latch, crash handler, build-time checks of the settings. Board only. `ctrl_init()`, `ctrl_start()`, `ctrl_set_target_mm()`, `ctrl_stop()`, `ctrl_get_status()` |
 | `act_if.h/.c` | Layer over C3's driver: u → duty, pot counts → mm, position guard, fast stop |
 | `ctrl_bench.c` | Bench program for the serial monitor (instead of C3's `main.c`) |
@@ -120,9 +129,10 @@ the board. A bad value (for example `PID_U_MAX` > 1) also stops the build.
 
 | Value | What it is | Set by |
 |---|---|---|
-| `POT_ADC_AT_0MM`, `POT_ADC_AT_50MM` | pot counts at the two rod ends | C3, calibration |
-| `LOOP_RATE_HZ` | loop speed (500–1000 Hz candidates) | Helen, after measuring the tick time |
-| `PID_KP`, `PID_KI` | the gains | Helen, tuned in the sim from the motor fit |
+| `POT_CAL_RAW_A/B`, `POT_CAL_MM_A/B` | two-point pot calibration | measured (test B, callipers) |
+| `LOOP_RATE_HZ` | loop speed, 1 kHz | C3's requirement |
+| `PID_KP`, `PID_KI` | 0.5 /mm, 0 | design choice; rod-model check run shows Kp barely matters and Ki adds nothing (the motor fit was rejected) |
+| `PID_U_START`, `PID_U_START_EXT` | start duty retract / extend | measured (test B: 0.49 / 0.55) |
 | `PID_DEADBAND_MM` | "close enough" | Helen, above pot noise and backlash (0.3 mm) |
 | `PID_U_MAX` | top speed | Helen, from tests and the joint speed limit |
 | `X_CMD_MARGIN_MM` | distance inside the CAD range | Helen, from coast + dead-band |
@@ -148,8 +158,8 @@ switch). Flash `control_bench` (`-c control.ini`, from the repo root), open the 
 
 | Key | Action |
 |---|---|
-| `g` | start in position mode (the motor is off until then) |
-| `a` | start in admittance mode: press the force pad to extend the rod |
+| `g` | start in position mode (the motor is off until then); in admittance with the hand off: back to position, rod held |
+| `a` | start in admittance mode: press the force pad to extend the rod; in position mode with the rod stopped: switch to admittance |
 | `1` / `2` / `3` | target 8 / 12 / 16 mm (position mode only) |
 | `h` | hold where the rod is now (position mode only) |
 | `s` or space | stop (reset to clear) |
