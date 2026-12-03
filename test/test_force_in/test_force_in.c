@@ -108,6 +108,30 @@ static void test_k_gives_full_range_at_normal_press(void)
 
 // ---- force_in_touched ----
 
+// ---- force_in_idle_ok (start check, 2026-11-25) ----
+
+static void test_idle_ok_inside_limit(void)
+{
+    TEST_ASSERT_TRUE(force_in_idle_ok(0.0f, F_IDLE_MAX_N));        // fresh tare
+    TEST_ASSERT_TRUE(force_in_idle_ok(0.024f, F_IDLE_MAX_N));      // test A drift
+    TEST_ASSERT_TRUE(force_in_idle_ok(-0.08f, F_IDLE_MAX_N));      // lowest idle in logs 210559/214845
+    TEST_ASSERT_TRUE(force_in_idle_ok(0.249f, F_IDLE_MAX_N));
+}
+
+static void test_idle_refused_drift_hand_and_bad(void)
+{
+    TEST_ASSERT_FALSE(force_in_idle_ok(F_IDLE_MAX_N, F_IDLE_MAX_N));   // at the limit: refused
+    TEST_ASSERT_FALSE(force_in_idle_ok(0.46f, F_IDLE_MAX_N));          // highest idle in the logs (drift)
+    TEST_ASSERT_FALSE(force_in_idle_ok(2.3f, F_IDLE_MAX_N));           // hand resting (test A mean)
+    TEST_ASSERT_FALSE(force_in_idle_ok(-0.3f, F_IDLE_MAX_N));          // tared with a load on, then lifted
+    TEST_ASSERT_FALSE(force_in_idle_ok(NAN, F_IDLE_MAX_N));
+    TEST_ASSERT_FALSE(force_in_idle_ok(INFINITY, F_IDLE_MAX_N));
+    TEST_ASSERT_FALSE(force_in_idle_ok(0.0f, 0.0f));                   // bad limit
+    TEST_ASSERT_FALSE(force_in_idle_ok(0.0f, -1.0f));
+    TEST_ASSERT_FALSE(force_in_idle_ok(0.0f, NAN));
+    TEST_ASSERT_TRUE(F_IDLE_MAX_N < F_DEADBAND_N);                     // idle limit below where motion starts
+}
+
 static void test_touch_threshold(void)
 {
     TEST_ASSERT_FALSE(force_in_touched(0, FSR_TOUCH_RAW));
@@ -175,6 +199,8 @@ int main(void)
     RUN_TEST(test_shape_no_touch_is_zero);
     RUN_TEST(test_shape_bad_inputs_give_zero);
     RUN_TEST(test_k_gives_full_range_at_normal_press);
+    RUN_TEST(test_idle_ok_inside_limit);
+    RUN_TEST(test_idle_refused_drift_hand_and_bad);
     RUN_TEST(test_touch_threshold);
     RUN_TEST(test_stale_normal_updates_ok);
     RUN_TEST(test_stale_frozen_faults_at_limit);

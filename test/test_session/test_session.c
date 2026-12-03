@@ -31,6 +31,7 @@ void setUp(void)
         .heat_rest = HEAT_REST, .rep_heat_init = REP_HEAT0, .rep_heat_margin = SESSION_REP_HEAT_MARGIN,
         .aan_f = AAN_F, .aan_g = AAN_G, .aan_f_target_n = AAN_F_TARGET_N,
         .aan_a_min = AAN_A_MIN, .aan_a_init = AAN_A_INIT, .hold_press_max_s = AAN_HOLD_PRESS_MAX_S,
+        .aan_on = true,         // these tests check the adaptation; test_aan_off_keeps_full_range checks the switch
         .triggered = false, .turn_count_frac = SESSION_TURN_COUNT_FRAC,
         .resist_hold_s = RESIST_HOLD_S, .resist_max = RESIST_MAX_IN_A_ROW,
     };
@@ -503,6 +504,24 @@ static void test_aan_effort_at_target(void)
     TEST_ASSERT_FLOAT_WITHIN(1e-4f, AAN_F_TARGET_N, s.last_effort_n);
 }
 
+// 2026-11-25: AAN switched off (AAN_ENABLE 0): same effort as above, but the robot keeps the full range every
+// rep; effort is still measured and reported, and each finished rep still counts as an update.
+static void test_aan_off_keeps_full_range(void)
+{
+    prm.reps = 5u;
+    prm.aan_on = false;
+    TEST_ASSERT_TRUE(session_init(&s, &prm, TMIN));
+    run_effort_session(AAN_F_TARGET_N, &lg);
+    TEST_ASSERT_EQUAL_UINT32(5u, lg.n);
+    for (uint32_t j = 0u; j < lg.n; j++) {
+        TEST_ASSERT_FLOAT_WITHIN(1e-6f, AAN_A_INIT, lg.a_after[j]);
+        TEST_ASSERT_FLOAT_WITHIN(1e-4f, TMAX, lg.top_used[j]);       // robot top = theta_max every rep
+        TEST_ASSERT_EQUAL_UINT32(j + 1u, lg.reps_at[j]);
+    }
+    TEST_ASSERT_FLOAT_WITHIN(1e-4f, AAN_F_TARGET_N, s.last_effort_n);
+    TEST_ASSERT_EQUAL_UINT32(5u, s.aan_updates);
+}
+
 // c. Half effort: e = 0.5, a_j = 0.5 + 0.5 f^j [derived], steady state g 0.5 / (1 - f) = 0.5.
 static void test_aan_half_effort_converges(void)
 {
@@ -959,6 +978,7 @@ int main(void)
     RUN_TEST(test_aan_defaults_g_is_one_minus_f);
     RUN_TEST(test_aan_no_effort_full_robot);
     RUN_TEST(test_aan_effort_at_target);
+    RUN_TEST(test_aan_off_keeps_full_range);
     RUN_TEST(test_aan_half_effort_converges);
     RUN_TEST(test_aan_hold_top_waits_while_pressing);
     RUN_TEST(test_aan_effort_above_target_clamped);

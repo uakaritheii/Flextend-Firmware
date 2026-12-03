@@ -63,11 +63,19 @@ void act_pos_filter_reset(void)
     pot_idx = 0;
 }
 
+static uint16_t pot_last;
+
 float act_pos_mm_update(void)
 {
-    pot_buf[pot_idx] = actuator_read_raw();
+    pot_last = actuator_read_raw();
+    pot_buf[pot_idx] = pot_last;
     pot_idx = (pot_idx + 1u) % POT_MEDIAN_N;
     return act_pos_mm_from_raw(act_median5(pot_buf));
+}
+
+uint16_t act_pos_raw_last(void)
+{
+    return pot_last;
 }
 
 static int16_t u_to_duty(float u)

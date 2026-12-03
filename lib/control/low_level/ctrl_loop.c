@@ -5,6 +5,8 @@
 #include <math.h>
 #include "act_if.h"
 #include "duty_guard.h"
+#include "fast_log.h"
+#include "ctrl_core.h"
 #include "control_params.h"
 #if ADM_USE_TOUCH_GATE
 #include "force_sensor.h"
@@ -28,6 +30,7 @@ _Static_assert(PID_KP >= 0 && PID_KI >= 0, "gains must be >= 0");
 _Static_assert(PID_DEADBAND_MM >= 0, "dead-band must be >= 0");
 _Static_assert(PID_U_MAX > 0 && PID_U_MAX <= 1, "PID_U_MAX must be in (0, 1]");
 _Static_assert(PID_U_START >= 0 && PID_U_START < PID_U_MAX, "PID_U_START must be in [0, PID_U_MAX)");
+_Static_assert(PID_U_START_EXT > 0 && PID_U_START_EXT < PID_U_MAX, "PID_U_START_EXT must be in (0, PID_U_MAX)");
 _Static_assert(X_CMD_MARGIN_MM >= 0, "margin must be >= 0");
 _Static_assert(X_CMD_MIN_MM < X_CMD_MAX_MM, "target limits crossed");
 _Static_assert(SAFE_X_RATE_MAX_MM_S > 0, "speed limit must be > 0");
@@ -41,12 +44,18 @@ _Static_assert(SAFE_F_MAX_N > 0, "force cutoff must be > 0");
 _Static_assert(F_DEADBAND_N >= 0, "force dead-band must be >= 0");
 _Static_assert(F_FULL_N > F_DEADBAND_N, "a normal press must be above the dead-band (else K <= 0)");
 _Static_assert(SAFE_F_MAX_N > F_FULL_N, "a normal press must be below the cutoff");
+_Static_assert(F_IDLE_MAX_N > 0 && F_IDLE_MAX_N < F_DEADBAND_N, "idle limit must be in (0, dead-band): else drift can start motion");
+_Static_assert(PRESS_CAL_F_MIN_N > F_DEADBAND_N && PRESS_CAL_F_MAX_N < SAFE_F_MAX_N && PRESS_CAL_F_MIN_N < PRESS_CAL_F_MAX_N,
+               "calibration press range must be above the dead-band (K > 0) and below the cutoff");
+_Static_assert(F_FULL_N >= PRESS_CAL_F_MIN_N && F_FULL_N <= PRESS_CAL_F_MAX_N, "default F_FULL_N must be a valid calibration value");
 _Static_assert(ADM_USE_TOUCH_GATE == 0 || ADM_USE_TOUCH_GATE == 1, "ADM_USE_TOUCH_GATE must be 0 or 1");
 #if ADM_USE_TOUCH_GATE
 _Static_assert(FSR_TOUCH_RAW > 0 && FSR_TOUCH_RAW < ADC_FULL_SCALE, "touch threshold must be inside the ADC range");
 #endif
 _Static_assert(SAFE_F_STALE_MS > FORCE_PERIOD_MS, "stale limit must be longer than one force period");
 _Static_assert(SAFE_F_STALE_MS * LOOP_RATE_HZ / 1000.0f >= 1.0f, "stale limit shorter than one loop tick");
+_Static_assert(DEMO_NO_DUTY_GUARD == 0 || DEMO_NO_DUTY_GUARD == 1, "DEMO_NO_DUTY_GUARD must be 0 or 1");
+_Static_assert(DUTY_HEAT_MAX_MS >= 10000u, "duty bucket smaller than C3's 10 s");
 _Static_assert(DUTY_RESUME_FRAC >= 0 && DUTY_RESUME_FRAC < DUTY_REST_FRAC && DUTY_REST_FRAC <= 1, "duty guard levels crossed");
 _Static_assert(DUTY_REST_FRAC * DUTY_HEAT_MAX + DUTY_RETURN_ON_MS * DUTY_FILL_PER_MS < DUTY_HEAT_MAX,
                "duty guard: no reserve left for the return to rest before C3's OVERUSE fault");
@@ -61,6 +70,7 @@ _Static_assert(SESSION_REP_HEAT_MARGIN >= 1.0f, "rep heat margin must be >= 1 (h
 _Static_assert(AAN_F >= 0 && AAN_F < 1 && AAN_G > 0, "assist-as-needed: f in [0, 1), g > 0");
 _Static_assert(AAN_A_MIN > 0 && AAN_A_MIN <= AAN_A_INIT && AAN_A_INIT <= 1, "assist-as-needed: 0 < a_min <= a_init <= 1");
 _Static_assert(AAN_F_TARGET_N > 0 && AAN_HOLD_PRESS_MAX_S >= 0, "assist-as-needed: target > 0, extra hold >= 0");
+_Static_assert(AAN_ENABLE == 0 || AAN_ENABLE == 1, "AAN_ENABLE must be 0 or 1");
 _Static_assert(SESSION_TURN_COUNT_FRAC >= 0 && SESSION_TURN_COUNT_FRAC <= 1, "turn-around count fraction must be in [0, 1]");
 _Static_assert(RESIST_WINDOW_S * LOOP_RATE_HZ >= 10.0f, "resistance window too short to average");
 _Static_assert(RESIST_LAG_DEG > PID_DEADBAND_MM * MECH_SLOPE_MAX_DEG_PER_MM,
@@ -79,6 +89,7 @@ static const pid_pos_params_t ctrl_params = {
     .deadband_mm = PID_DEADBAND_MM,
     .u_max = PID_U_MAX,
     .u_start = PID_U_START,
+    .u_start_ext = PID_U_START_EXT,
     .rate_max_mm_s = SAFE_X_RATE_MAX_MM_S,
     .pot_min_mm = POT_FAULT_MIN_MM,
     .pot_max_mm = POT_FAULT_MAX_MM,
@@ -94,14 +105,13 @@ static uint32_t stale_max_ticks;            // SAFE_F_STALE_MS in loop ticks
 
 static TIM_HandleTypeDef htim7;
 static pid_pos_t pid;
-static adm_t adm;
+static ctrl_core_t core;                    // admittance + session + resistance state (ctrl_core.c, pure)
 static force_in_stale_t stale;
-static session_t ses;
-static resist_t res;
 static bool ses_triggered;                  // set by ctrl_session_from_position()
 static float prof_min_rad, prof_max_rad;    // copy of a READY profile (ctrl_set_profile)
 static bool prof_ok;
-static bool last_pressed;                   // shaped F > 0 last tick: session press timer
+static float f_full_n = F_FULL_N;           // person's full-press force (calibration press), default F_FULL_N
+static bool f_full_measured;
 static duty_guard_t duty;
 static uint32_t duty_last_ms;
 static uint32_t cycles_period;
@@ -211,12 +221,15 @@ static bool force_mode_setup(ctrl_mode_t m, float x)
     // Session: clamp = profile inside the hard clamp (can only narrow it), so a press never
     // passes the person's theta_max. A rod outside the profile moves to its edge at the rate limit.
     adm_params_t ap = adm_params;
+    // K from this person's full-press force (calibration press) if measured, else F_FULL_N [derived, same formula
+    // as ADM_K_F_N_RAD]. ctrl_set_f_full() keeps it inside [PRESS_CAL_F_MIN_N, PRESS_CAL_F_MAX_N], so K > 0.
+    ap.k_n_rad = (f_full_n - F_DEADBAND_N) / ADM_THETA_RANGE_RAD;
     if (m == CTRL_MODE_SESSION) {
         ap.theta_min_rad = fmaxf(ap.theta_min_rad, prof_min_rad);
         ap.theta_max_rad = fminf(ap.theta_max_rad, prof_max_rad);
     }
     float th0 = mech_theta_from_x(x);
-    if (!adm_init(&adm, &ap, th0)) {
+    if (!adm_init(&core.adm, &ap, th0)) {
         set_fault(CTRL_FAULT_ADM);
         return false;
     }
@@ -237,14 +250,19 @@ static bool force_mode_setup(ctrl_mode_t m, float x)
             .press_s = SESSION_PRESS_MS / 1000.0f,
             .arrive_tol_rad = SESSION_ARRIVE_TOL_RAD,
             .dt_s = 1.0f / LOOP_RATE_HZ,
+#if DEMO_NO_DUTY_GUARD
+            .heat_rest = 100.0f * (float)DUTY_HEAT_MAX,   // presentation build: every rep "fits", no duty wait
+#else
             .heat_rest = DUTY_REST_FRAC * (float)DUTY_HEAT_MAX,   // [derived] same level as the guard
+#endif
             .rep_heat_init = rep_heat_init,
             .rep_heat_margin = SESSION_REP_HEAT_MARGIN,
             .aan_f = AAN_F,
             .aan_g = AAN_G,
-            .aan_f_target_n = AAN_F_TARGET_N,
+            .aan_f_target_n = f_full_measured ? f_full_n : AAN_F_TARGET_N,   // target = this person's press
             .aan_a_min = AAN_A_MIN,
             .aan_a_init = AAN_A_INIT,
+            .aan_on = AAN_ENABLE != 0,
             .hold_press_max_s = AAN_HOLD_PRESS_MAX_S,
             .triggered = ses_triggered,
             .turn_count_frac = SESSION_TURN_COUNT_FRAC,
@@ -258,13 +276,15 @@ static bool force_mode_setup(ctrl_mode_t m, float x)
             .keep_rad = RESIST_KEEP_RAD,
             .dt_s = 1.0f / LOOP_RATE_HZ,
         };
-        if (!session_init(&ses, &sp, th0) || !resist_init(&res, &rp)) {
+        if (!session_init(&core.ses, &sp, th0) || !resist_init(&core.res, &rp)) {
             set_fault(CTRL_FAULT_SESSION);
             return false;
         }
     }
-    last_theta_d = adm.theta_d;
-    last_theta_ref = adm.theta_ref;
+    ctrl_core_reset_history(&core);         // no press, F_cmd 0, last th_d = th_d now
+    last_f_cmd = 0.0f;
+    last_theta_d = core.adm.theta_d;
+    last_theta_ref = core.adm.theta_ref;
     force_in_stale_init(&stale, control_get_F_count());
     return true;
 }
@@ -294,10 +314,9 @@ bool ctrl_start(ctrl_mode_t m)
     last_touched = false;
     last_theta_d = 0.0f;
     last_theta_ref = 0.0f;
-    last_pressed = false;
     if (m == CTRL_MODE_ADMITTANCE || m == CTRL_MODE_SESSION) {
         // Not a fault, just "not yet": the tare (~1.6 s after init) must finish and readings arrive.
-        if (control_get_F_taring() || !control_get_F_alive()) {
+        if (control_get_F_taring() || !control_get_F_alive() || !ctrl_force_idle_ok()) {
             return false;
         }
         if (!force_mode_setup(m, x)) {
@@ -316,6 +335,27 @@ bool ctrl_start(ctrl_mode_t m)
     return true;
 }
 
+bool ctrl_force_idle_ok(void)
+{
+    return force_in_idle_ok(control_get_F(), F_IDLE_MAX_N);
+}
+
+bool ctrl_retare(void)
+{
+    // A force mode faults on taring (offset changing under it), so only when force isn't read:
+    // before ctrl_start, in position mode, or after a fault (motor already off).
+    if (running && fault == CTRL_OK && mode != CTRL_MODE_POSITION) {
+        return false;
+    }
+    // Position mode: only with the rod settled (ramp done, motor off), so a finger moving with the rod
+    // can't load the disc during the 1.6 s average (review 2026-11-25).
+    if (running && fault == CTRL_OK && (pid.x_r != pid.x_c || last_u != 0.0f)) {
+        return false;
+    }
+    load_cell_tare();                       // main loop only, like load_cell_update()
+    return true;
+}
+
 void ctrl_set_target_mm(float x_mm)
 {
     target_mm = x_mm;
@@ -326,15 +366,14 @@ void ctrl_set_target_mm(float x_mm)
 // (C3's bucket is not 0 any more). th_ref = th_d = the angle of the ramped target now: no target jump.
 bool ctrl_session_from_position(bool triggered)
 {
-    bool from_done = mode == CTRL_MODE_SESSION && ses.phase == SESSION_DONE;
+    bool from_done = mode == CTRL_MODE_SESSION && core.ses.phase == SESSION_DONE;
     if (fault != CTRL_OK || !running || !(mode == CTRL_MODE_POSITION || from_done) || !prof_ok) {
         return false;
     }
-    if (control_get_F_taring() || !control_get_F_alive()) {
+    if (control_get_F_taring() || !control_get_F_alive() || !ctrl_force_idle_ok()) {
         return false;
     }
     HAL_NVIC_DisableIRQ(TIM7_DAC_IRQn);     // a few us; watchdog is 5 ms
-    last_pressed = false;
     ses_triggered = triggered;
     bool ok = force_mode_setup(CTRL_MODE_SESSION, pid.x_r);
     if (ok) {
@@ -345,15 +384,99 @@ bool ctrl_session_from_position(bool triggered)
     return ok;
 }
 
+// Position -> admittance without a reset (Helen OK 2026-11-25), built like ctrl_session_from_position.
+// Same start checks as ctrl_start(ADMITTANCE), plus [design 2026-11-25] the rod must be settled (ramp done,
+// motor off; same test as ctrl_retare), so no half-done position move is handed over. Anchored at the
+// ramped target x_r (= where the rod is when settled): th_ref = th_d = that angle, nothing jumps.
+// Keeps the PI and the duty guard. Back to position: ctrl_position_from_admittance (hand off).
+bool ctrl_admittance_from_position(void)
+{
+    if (fault != CTRL_OK || !running || mode != CTRL_MODE_POSITION) {
+        return false;
+    }
+    if (pid.x_r != pid.x_c || last_u != 0.0f) {
+        return false;                       // rod still moving
+    }
+    if (control_get_F_taring() || !control_get_F_alive() || !ctrl_force_idle_ok()) {
+        return false;
+    }
+    HAL_NVIC_DisableIRQ(TIM7_DAC_IRQn);     // a few us; watchdog is 5 ms
+    bool ok = false;
+    // Re-check under the mask: the ISR may have moved the rod or faulted since the checks above.
+    if (fault == CTRL_OK && mode == CTRL_MODE_POSITION && pid.x_r == pid.x_c && last_u == 0.0f) {
+        ok = force_mode_setup(CTRL_MODE_ADMITTANCE, pid.x_r);
+        if (ok) {
+            target_mm = NAN;
+            mode = CTRL_MODE_ADMITTANCE;
+        }
+    }
+    HAL_NVIC_EnableIRQ(TIM7_DAC_IRQn);
+    return ok;
+}
+
+static void hold_pid_here(void);
+
+// Admittance -> position without a reset (Helen OK 2026-11-25). Only with the hand off the disc (idle |F|, the
+// same check as every force-mode start), so a press being followed is never cut off. Holds the rod where it
+// is (hold_pid_here: x_r = x_c = measured x, inside the dead-band -> motor off, coast <= ~0.5 mm, test B);
+// the P8 isn't back-drivable, so it stays there. [design 2026-11-25] no "settled" wait: this only stops
+// motion, and after a press the admittance can ease back to th_ref for a while. Keeps the PI and duty guard.
+// Force isn't read in position mode (as usual); the next a / b / t runs every force start check again.
+bool ctrl_position_from_admittance(void)
+{
+    if (fault != CTRL_OK || !running || mode != CTRL_MODE_ADMITTANCE) {
+        return false;
+    }
+    if (control_get_F_taring() || !control_get_F_alive() || !ctrl_force_idle_ok()) {
+        return false;
+    }
+    HAL_NVIC_DisableIRQ(TIM7_DAC_IRQn);     // a few us; watchdog is 5 ms
+    bool ok = false;
+    if (fault == CTRL_OK && mode == CTRL_MODE_ADMITTANCE) {     // re-check under the mask
+        hold_pid_here();
+        target_mm = NAN;
+        mode = CTRL_MODE_POSITION;
+        last_f = 0.0f;                      // status copies only (position mode shows 0, like ctrl_start)
+        last_f_cmd = 0.0f;
+        last_touched = false;
+        last_theta_d = 0.0f;
+        last_theta_ref = 0.0f;
+        ok = true;
+    }
+    HAL_NVIC_EnableIRQ(TIM7_DAC_IRQn);
+    return ok;
+}
+
 bool ctrl_set_profile(const profile_t *p)
 {
-    if ((running && mode == CTRL_MODE_SESSION && ses.phase != SESSION_DONE) || !profile_ready(p)) {
+    if ((running && mode == CTRL_MODE_SESSION && core.ses.phase != SESSION_DONE) || !profile_ready(p)) {
         return false;
     }
     prof_min_rad = p->theta_min;
     prof_max_rad = p->theta_max;
     prof_ok = true;
     return true;
+}
+
+bool ctrl_set_f_full(float f_n)
+{
+    // Same rule as the profile: not while a force mode uses K (only before start, in position mode, or DONE).
+    bool force_running = running && fault == CTRL_OK &&
+                         (mode == CTRL_MODE_ADMITTANCE || (mode == CTRL_MODE_SESSION && core.ses.phase != SESSION_DONE));
+    if (force_running || !isfinite(f_n) || f_n < PRESS_CAL_F_MIN_N || f_n > PRESS_CAL_F_MAX_N) {
+        return false;
+    }
+    f_full_n = f_n;
+    f_full_measured = true;
+    return true;
+}
+
+float ctrl_get_f_full(bool *measured)
+{
+    if (measured != NULL) {
+        *measured = f_full_measured;
+    }
+    return f_full_n;
 }
 
 void ctrl_stop(void)
@@ -373,7 +496,7 @@ void ctrl_get_status(ctrl_status_t *out)
     out->pid_fault = pid.fault;
     out->act_fault = act_fault;
     out->force_fault = force_fault;
-    out->adm_fault = adm.fault;
+    out->adm_fault = core.adm.fault;
     out->mode = mode;
     out->running = running;
     out->x_mm = last_x;
@@ -386,17 +509,17 @@ void ctrl_get_status(ctrl_status_t *out)
     out->duty_heat_pct = (uint32_t)((uint64_t)last_duty_heat * 100u / DUTY_HEAT_MAX);
     out->theta_d_rad = last_theta_d;
     out->theta_ref_rad = last_theta_ref;
-    out->session_phase = ses.phase;
-    out->session_reps = ses.reps_done;
-    out->session_assist = ses.a;
-    out->session_last_assist = ses.last_a;
-    out->session_last_effort_n = ses.last_effort_n;
-    out->session_last_peak_rad = ses.last_peak_rad;
-    out->session_aan_updates = ses.aan_updates;
-    out->session_robot_top_rad = session_robot_top(&ses);
-    out->session_triggered = ses.p.triggered;
-    out->session_resist_total = ses.resist_total;
-    out->session_no_count = ses.no_count;
+    out->session_phase = core.ses.phase;
+    out->session_reps = core.ses.reps_done;
+    out->session_assist = core.ses.a;
+    out->session_last_assist = core.ses.last_a;
+    out->session_last_effort_n = core.ses.last_effort_n;
+    out->session_last_peak_rad = core.ses.last_peak_rad;
+    out->session_aan_updates = core.ses.aan_updates;
+    out->session_robot_top_rad = session_robot_top(&core.ses);
+    out->session_triggered = core.ses.p.triggered;
+    out->session_resist_total = core.ses.resist_total;
+    out->session_no_count = core.ses.no_count;
     out->cycles_last = cycles_last;
     out->cycles_max = cycles_max;
     out->cycles_period = cycles_period;
@@ -405,22 +528,16 @@ void ctrl_get_status(ctrl_status_t *out)
     }
 }
 
-// Resistance: stop pushing now. Admittance restarts at the measured angle (th_d = th_ref, rate 0) and the
-// PI's followed target jumps back to where the rod is (no ramp left to run, integrator cleared). Only
-// shortens the commanded travel. False = fault set.
-static bool hold_here(float meas_rad)
+// Resistance: stop pushing now. ctrl_core_step() already restarted the admittance at the measured angle
+// (th_d = th_ref, rate 0); here the PI's followed target jumps back to where the rod is (no ramp left to
+// run, integrator cleared). Only shortens the commanded travel.
+static void hold_pid_here(void)
 {
-    adm_params_t ap = adm.p;
-    if (!adm_init(&adm, &ap, meas_rad)) {
-        set_fault(CTRL_FAULT_ADM);
-        return false;
-    }
     // x_r = where the rod is, NOT clamped (like pid_pos_init): a clamped x_r outside the limits would be
     // an unramped step. x_c clamped: the ramp then brings x_r inside at the rate limit (review).
     pid.x_c = fminf(fmaxf(last_x, ctrl_params.x_min_mm), ctrl_params.x_max_mm);
     pid.x_r = last_x;
     pid.integ = 0.0f;
-    return true;
 }
 
 // Admittance mode: load-cell F -> checks -> shaping (dead-band; FSR touch if ADM_USE_TOUCH_GATE) -> th_d -> rod target.
@@ -450,40 +567,41 @@ static bool admittance_target(float *x_cmd_mm, bool rest)
 #else
     bool touched = true;                    // gate off (Helen 2026-11-20): load cell + dead-band only
 #endif
-    bool allow = !rest;
-    if (mode == CTRL_MODE_SESSION) {
-        session_feed_force(&ses, last_f_cmd);   // last tick's F used by the admittance (0 while not allowed)
-        float meas = mech_theta_from_x(last_x);   // last tick's filtered x
-        if (resist_step(&res, last_theta_d, meas)) {   // last tick's command vs where the rod got
-            session_resist(&ses, meas);
-            if (ses.phase == SESSION_RESIST && !hold_here(meas)) {
-                return false;
-            }
-        }
-        float th_ref = session_step(&ses, last_pressed, rest, meas, duty.heat);
-        if (ses.phase == SESSION_RESIST_STOP) {
-            set_fault(CTRL_FAULT_RESIST);       // motor off where it is (P8 holds unpowered)
-            return false;
-        }
-        if (ses.phase == SESSION_BAD || !adm_set_ref(&adm, th_ref)) {
-            set_fault(CTRL_FAULT_SESSION);
-            return false;
-        }
-        allow = allow && session_force_allowed(&ses);
+    // Mid + high level: same pure code as the PC tests (ctrl_core.c).
+    const ctrl_core_in_t in = {
+        .f_n = f,
+        .touched = touched,
+        .rest = rest,
+        .session = mode == CTRL_MODE_SESSION,
+        .meas_rad = mech_theta_from_x(last_x),  // last tick's filtered x
+        .heat = duty.heat,
+        .deadband_n = F_DEADBAND_N,
+    };
+    ctrl_core_out_t out;
+    ctrl_core_result_t r = ctrl_core_step(&core, &in, &out);
+    if (out.hold) {
+        hold_pid_here();
     }
-    last_theta_ref = adm.theta_ref;
-    float f_shaped = force_in_shape(f, touched, F_DEADBAND_N);
-    last_pressed = f_shaped > 0.0f;
-    float f_cmd = allow ? f_shaped : 0.0f;
-    last_touched = touched;
-    last_f_cmd = f_cmd;
-    float th = adm_step(&adm, f_cmd);
-    if (adm.fault != ADM_OK) {
+    switch (r) {
+    case CTRL_CORE_OK:
+        break;
+    case CTRL_CORE_FAULT_RESIST:
+        set_fault(CTRL_FAULT_RESIST);           // motor off where it is (P8 holds unpowered)
+        return false;
+    case CTRL_CORE_FAULT_SESSION:
+        set_fault(CTRL_FAULT_SESSION);
+        return false;
+    case CTRL_CORE_FAULT_ADM:
+    default:
         set_fault(CTRL_FAULT_ADM);
         return false;
     }
-    last_theta_d = th;
-    *x_cmd_mm = mech_x_from_theta(th);
+    // Status copies only on the success path, as before the ctrl_core move (review 2026-11-25).
+    last_touched = touched;
+    last_f_cmd = core.last_f_cmd;
+    last_theta_ref = core.adm.theta_ref;
+    last_theta_d = out.theta_d;
+    *x_cmd_mm = mech_x_from_theta(out.theta_d);
     return true;
 }
 
@@ -495,6 +613,9 @@ static void ctrl_tick(void)
         // Duty guard: same inputs as C3's bucket (its duty before its update, ms from HAL_GetTick).
         uint32_t now_ms = HAL_GetTick();
         bool rest = duty_guard_step(&duty, now_ms - duty_last_ms, actuator_get_duty() != 0);
+#if DEMO_NO_DUTY_GUARD
+        rest = false;                       // presentation build only: heat still counted and shown, never rests
+#endif
         duty_last_ms = now_ms;
         last_duty_rest = rest;
         last_duty_heat = duty.heat;
@@ -523,6 +644,8 @@ static void ctrl_tick(void)
                 }
                 last_x = x;
                 last_u = u;
+                // Duty actually sent (after the guard), a few stores; nothing unless armed.
+                fast_log_push(act_pos_raw_last(), x, pid.x_r, (float)actuator_get_duty() / (float)ACTUATOR_DUTY_MAX);
             } else {
                 last_u = 0.0f;
             }

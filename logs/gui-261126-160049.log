@@ -1,0 +1,45 @@
+16:00:50.467 > P x  12095 um  target  12095 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 0/0 of 16000 cyc  (not running)
+16:00:52.498 > P x  12095 um  target  12095 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 0/0 of 16000 cyc  (not running)
+16:00:54.554 > P x  12095 um  target  12095 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 0/0 of 16000 cyc  (not running)
+16:00:56.476 > P x  12095 um  target  12095 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 0/0 of 16000 cyc  (not running)
+16:00:58.403 > P x  12095 um  target  12095 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 0/0 of 16000 cyc  (not running)
+16:01:00.466 > P x  12095 um  target  12095 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 0/0 of 16000 cyc  (not running)
+16:01:02.456 > P x  12095 um  target  12095 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 0/0 of 16000 cyc  (not running)
+16:01:04.487 > P x  12095 um  target  12095 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 0/0 of 16000 cyc  (not running)
+16:01:05.396 > 
+16:01:05.423 > >>> Control bench: g position, a admittance, 1/2/3 = 8/12/16 mm, h hold, z re-tare, s stop. init OK
+16:01:05.536 > >>> profile (position mode): e/r jog rod out/in 1999 mdeg, n set min, m set max, p print, c clear, b begin session, t triggered session, f calibration press. OK
+16:01:05.539 > >>> DEMO BUILD: duty protection OFF (no duty window, C3 limit 120 s). Presentation only; feel the motor between runs. Normal use: flash control_bench
+16:01:07.539 > P x  12095 um  target  12095 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 0/0 of 16000 cyc  (not running)
+16:01:09.433 > P x  12095 um  target  12095 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 0/0 of 16000 cyc  (not running)
+16:01:11.506 > P x  12095 um  target  12095 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 0/0 of 16000 cyc  (not running)
+16:01:13.514 > P x  12095 um  target  12095 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 0/0 of 16000 cyc  (not running)
+16:01:15.513 > P x  12095 um  target  12095 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 0/0 of 16000 cyc  (not running)
+16:01:17.550 > P x  12095 um  target  12095 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 0/0 of 16000 cyc  (not running)
+16:01:19.517 > P x  12095 um  target  12095 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 0/0 of 16000 cyc  (not running)
+16:01:21.617 > P x  12095 um  target  12095 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 0/0 of 16000 cyc  (not running)
+16:01:22.176 < g
+16:01:22.295 > >>> position mode started
+16:01:22.299 > ### [16s] POSITION mode running
+16:01:23.513 > P x  12133 um  target  12133 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 848/895 of 16000 cyc
+16:01:23.734 > P x  12133 um  target  12133 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 855/895 of 16000 cyc
+16:01:23.883 > P x  12133 um  target  12133 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 855/895 of 16000 cyc
+16:01:24.066 > P x  12133 um  target  12133 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 864/895 of 16000 cyc
+16:01:24.295 > P x  12133 um  target  12133 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 837/895 of 16000 cyc
+16:01:24.526 > P x  12133 um  target  12133 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 837/895 of 16000 cyc
+16:01:24.602 < e
+16:01:24.651 > P x  12133 um  target  12133 um  u    +0  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 837/895 of 16000 cyc
+16:01:24.778 > >>> jog rod OUT to 38826 mdeg (12758 um)
+16:01:24.965 > P x  12133 um  target  12446 um  u  +563  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 980/1041 of 16000 cyc
+16:01:25.121 > P x  12133 um  target  12758 um  u  +576  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 992/1084 of 16000 cyc
+16:01:25.301 > P x  12133 um  target  12758 um  u  +576  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 0/0/0/0/0  irq 992/1084 of 16000 cyc
+16:01:25.469 > ### [19s] FAULT 2 (pid 0, actuator 1, force 0, adm 0): MOTOR OFF, reset to clear
+16:01:25.524 > P x  12133 um  target  12758 um  u  +576  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 2/0/1/0/0  irq 24/1084 of 16000 cyc
+16:01:27.478 > P x  12133 um  target  12758 um  u  +576  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 2/0/1/0/0  irq 24/1084 of 16000 cyc
+16:01:28.543 < s
+16:01:28.754 > >>> STOPPED (reset to clear)
+16:01:29.454 > P x  12133 um  target  12758 um  u  +576  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 2/0/1/0/0  irq 24/1084 of 16000 cyc
+16:01:31.497 > P x  12133 um  target  12758 um  u  +576  F      0 mN  Fcmd     0 mN         th_d      0  ref      0 mdeg  -        rep  0  duty   0%       fault 2/0/1/0/0  irq 24/1084 of 16000 cyc
+16:01:32.283 < s
+16:01:32.325 > >>> STOPPED (reset to clear)
+16:01:33.379 < s

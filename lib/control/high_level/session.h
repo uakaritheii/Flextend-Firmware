@@ -69,6 +69,7 @@ typedef struct {
     float aan_f_target_n;                 // press that counts as full effort (N), > 0
     float aan_a_min;                      // smallest robot share, (0, 1]
     float aan_a_init;                     // first rep's robot share, [a_min, 1]
+    bool aan_on;                          // false: a stays at aan_a_init (effort still measured and reported)
     float hold_press_max_s;               // extra max hold while pressing below theta_max, >= 0
     bool triggered;                       // true: every rep waits at theta_min for a press
     float turn_count_frac;                // [0, 1]: drop needed for a turned-around rep to count

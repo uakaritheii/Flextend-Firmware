@@ -17,6 +17,7 @@ void setUp(void)
     prm.deadband_mm = 0.3f;
     prm.u_max = 0.6f;
     prm.u_start = 0.0f;             // compensation off for the PI tests; its own tests set 0.49
+    prm.u_start_ext = 0.0f;         // same as u_start unless a test sets it (0.55, test B)
     prm.rate_max_mm_s = 1.0e6f;     // no ramp, so the PI tests see the target at once; ramp tests set 1.72
     prm.pot_min_mm = 3.33f;         // same as POT_FAULT_MIN/MAX_MM (C3's limits -+ 2.5 mm)
     prm.pot_max_mm = 27.66f;
@@ -197,6 +198,27 @@ static void test_min_duty_compensation(void)
     TEST_ASSERT_FLOAT_WITHIN(1e-6f, -0.6f, pid_pos_step(&st, 4.0f, 10.0f));
 }
 
+static void test_min_duty_per_direction(void)
+{
+    // 2026-11-25: extend starts at 0.55, retract at 0.49 (test B)
+    prm.u_start = 0.49f;
+    prm.u_start_ext = 0.55f;
+    pid_pos_init(&st, &prm, 10.0f);
+    TEST_ASSERT_EQUAL_FLOAT(0.0f, pid_pos_step(&st, 10.2f, 10.0f));                     // dead-band still 0
+    pid_pos_init(&st, &prm, 10.0f);
+    TEST_ASSERT_FLOAT_WITHIN(1e-4f, 0.55f + 0.2f / 0.6f * 0.05f, pid_pos_step(&st, 10.4f, 10.0f));    // out: 0.5667
+    pid_pos_init(&st, &prm, 10.0f);
+    TEST_ASSERT_FLOAT_WITHIN(1e-4f, -(0.49f + 0.2f / 0.6f * 0.11f), pid_pos_step(&st, 9.6f, 10.0f));  // in: 0.49 map
+    pid_pos_init(&st, &prm, 10.0f);
+    TEST_ASSERT_FLOAT_WITHIN(1e-6f, 0.6f, pid_pos_step(&st, 20.0f, 10.0f));             // saturated: u_max
+    prm.u_start_ext = 0.6f;                                                             // >= u_max: back to 0.49
+    pid_pos_init(&st, &prm, 10.0f);
+    TEST_ASSERT_FLOAT_WITHIN(1e-4f, 0.49f + 0.2f / 0.6f * 0.11f, pid_pos_step(&st, 10.4f, 10.0f));
+    prm.u_start_ext = -0.1f;                                                            // < 0: back to 0.49
+    pid_pos_init(&st, &prm, 10.0f);
+    TEST_ASSERT_FLOAT_WITHIN(1e-4f, 0.49f + 0.2f / 0.6f * 0.11f, pid_pos_step(&st, 10.4f, 10.0f));
+}
+
 static void test_min_duty_bad_u_start_is_off(void)
 {
     prm.u_start = 0.7f;                                               // >= u_max: ignored
@@ -250,6 +272,7 @@ int main(void)
     RUN_TEST(test_pot_fault_latches);
     RUN_TEST(test_pot_fault_window_edges);
     RUN_TEST(test_min_duty_compensation);
+    RUN_TEST(test_min_duty_per_direction);
     RUN_TEST(test_min_duty_bad_u_start_is_off);
     RUN_TEST(test_output_never_exceeds_u_max_random);
     return UNITY_END();

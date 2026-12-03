@@ -22,6 +22,7 @@ float act_pos_mm_from_raw(uint16_t raw);
 #define POT_MEDIAN_N 5      // [design] Helen OK: removes 1-2 sample spikes, ~2 ms delay at 1 kHz
 void act_pos_filter_reset(void);
 float act_pos_mm_update(void);
+uint16_t act_pos_raw_last(void);    // newest raw reading taken by act_pos_mm_update() (fast log, 2026-11-25)
 uint16_t act_median5(const uint16_t v[POT_MEDIAN_N]);   // pure, for the tests
 
 // Counts -> mm for any calibration, either wiring direction. NaN if both ends are equal.
